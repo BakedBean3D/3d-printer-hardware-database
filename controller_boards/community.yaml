@@ -532,9 +532,15 @@
   - https://github.com/VoronDesign/Voron-Stealthburner/tree/main/STLs/Stealthburner
   - https://docs.vorondesign.com/community/howto/drachenkatze/neopixel_guide.html
   confidence: low
+  reverify: {checked: '2026-11-30', outcome: unpublished}
   notes: No KiCad in the official Voron-Stealthburner repo (only LED carrier/diffuser STLs + stealthburner_leds.cfg
     firmware). Mounting is the printed LED carrier, not a PCB hole pattern. Mini-button LED PCBs are commodity
-    ~10mm round parts (FYSETC/Trianglelab); exact dims vary by vendor — left null.
+    ~10mm round parts (FYSETC/Trianglelab); exact dims vary by vendor — left null. Re-checked 2026-11-30 —
+    the official Stealthburner printhead guide (docs.vorondesign.com / hackmd mirror) still lists the part
+    generically as "NeoPixel RGBW Mini Button PCB x3" with no single mandated vendor/SKU; it is stocked by
+    Adafruit, Pimoroni, Core Electronics, FYSETC and others, none of whose listings publish a dimensioned
+    outline. No Voron BOM pins one specific product, so there is no single PCB to measure — outcome is
+    legitimately "unpublished" (varies by vendor), not a research gap.
 - id: bartlammers_esp32_wled_hub
   name: ESP32 WLED Hub
   manufacturer: bartlammers

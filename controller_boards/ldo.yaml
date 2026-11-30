@@ -80,16 +80,20 @@
   manufacturer: LDO Motors
   category: toolhead_can
   mount_location: toolhead
-  pcb_length_mm: null
-  pcb_width_mm: null
+  pcb_length_mm: 45.24
+  pcb_width_mm: 39.62
   pcb_thickness_mm: 1.6
   mount_screw: M3
   mount_hole_dia_mm: 3.2
-  mount_pattern: other
-  mount_pitch_x_mm: null
-  mount_pitch_y_mm: null
-  mount_hole_count: null
-  mount_holes_xy: null
+  mount_pattern: linear
+  mount_pitch_x_mm: 12.1
+  mount_pitch_y_mm: 12.69
+  mount_hole_count: 2
+  mount_holes_xy:
+  - - 8.03
+    - 14.22
+  - - 20.13
+    - 26.92
   mount_inset_from_edge_mm: null
   standoff_height_mm: 5
   component_height_top_mm: null
@@ -97,17 +101,26 @@
   sources:
   - https://github.com/MotorDynamicsLab/Nitehawk-SB
   - https://github.com/MotorDynamicsLab/Nitehawk-SB/blob/master/Hardware/Nitehawk-SB_V1.5_3D%20Layout.pdf
+  - https://github.com/MotorDynamicsLab/Nitehawk-SB/blob/master/Hardware/Nitehawk-SB_V1.5_3D%20Model.step
   - https://docs.ldomotors.com/en/Toolboard/nitehawk-sb
-  confidence: low
-  notes: 'Confidence low — Tier-3 (unverified — measure before cutting). Mounting is via the Stealthburner
-    body, not a board-edge hole pattern. PCB outline + exact hole XY UNVERIFIED -- extract from the repo
-    STEP / dimensioned Layout.pdf in CAD, or use the HartK Stealthburner_Toolhead_PCB reference footprint.
-    Thickness 1.6 mm is firm. Mounting: Stealthburner toolhead board; form factor "based on HartK''s two-piece
-    Stealthburner toolhead PCB" (the de-facto Voron SB toolhead PCB standard). It clips/screws into the
-    Stealthburner printed body (M3 into the SB fan housing), NOT a stepper bolt circle or a simple rectangular
-    pattern. PCB is 1.6 mm thick (confirmed from STEP z-layer). No KiCad source published; the shipped
-    STEP is a full toolhead assembly, so clean outline/hole XY could not be machine-extracted. Source:
-    https://github.com/MotorDynamicsLab/Nitehawk-SB'
+  confidence: high
+  notes: 'CORRECTED 2026-11-30: pcb_length/width null -> 45.24 x 39.62 mm; mount_pattern other -> linear
+    (2 holes, not a stepper-style rectangle, matching how this DB tags the equivalent 2-hole BTT EBB SB2209/FYSETC
+    SB CAN patterns); mount_pitch_x/y null -> 12.10 / 12.69; mount_hole_count null -> 2; mount_holes_xy
+    null -> measured. `Nitehawk-SB_V1.5_3D Model.step` is a 345-body populated assembly, but it also contains
+    one dedicated flat (zero-thickness) reference body — #571, 88 pts, two PLANE + 70 CIRCLE-arc corner
+    fillets, no populated components — that is the board''s own outline/keepout curve, not a stray sketch:
+    bbox X 2.260-47.498 (45.238 mm), Y -9.652-29.972 (39.624 mm). The same body carries two CYLINDRICAL_SURFACE
+    entities of radius 1.6 mm (dia 3.2 mm, confirming the existing M3/3.2 mm assumption) at local (10.287,
+    4.572) and (22.388, 17.263) — same coordinate frame as the outline, both well inside its bbox. Pitch
+    12.10 x 12.69 mm is close to the independently measured FYSETC SB CAN Toolhead (11.98 x 12.77 mm) and
+    BTT EBB SB2209 RP2040 (12.78 x 12.02 mm) — three different vendors'' implementations of "the HartK
+    two-piece Stealthburner toolhead PCB standard" cluster around pitch ~12 mm but are NOT byte-identical,
+    so treat as family-compatible, not drop-in interchangeable. Thickness 1.6 mm remains firm (prior STEP
+    z-layer read, unchanged by this pass). Mounting: Stealthburner toolhead board; form factor "based on
+    HartK''s two-piece Stealthburner toolhead PCB". It clips/screws into the Stealthburner printed body
+    (M3 into the SB fan housing), not a stepper bolt circle. No KiCad source published. Source: https://github.com/MotorDynamicsLab/Nitehawk-SB
+    (Hardware/Nitehawk-SB_V1.5_3D Model.step, fetched 2026-11-30)'
 - id: ldo_nitehawk_36
   name: LDO Nitehawk-36
   manufacturer: LDO Motors
