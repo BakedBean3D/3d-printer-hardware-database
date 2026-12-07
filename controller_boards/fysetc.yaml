@@ -323,103 +323,154 @@
   manufacturer: Fysetc
   category: mainboard
   mount_location: bay
-  pcb_length_mm: null
-  pcb_width_mm: null
+  pcb_length_mm: 133.75
+  pcb_width_mm: 107.23
   pcb_thickness_mm: 1.6
   mount_screw: M3
   mount_hole_dia_mm: 3.2
   mount_pattern: rectangular
-  mount_pitch_x_mm: null
-  mount_pitch_y_mm: null
+  mount_pitch_x_mm: 36.92
+  mount_pitch_y_mm: 69.0
   mount_hole_count: 4
-  mount_holes_xy: null
+  mount_holes_xy:
+  - - 124.53
+    - 13.75
+  - - 124.53
+    - 82.75
+  - - 87.61
+    - 13.75
+  - - 87.61
+    - 82.75
+  mount_hole_frame: pcb_corner
   mount_inset_from_edge_mm: null
   standoff_height_mm: null
   component_height_top_mm: null
   connector_notes: CM68 (RK3568) SBC carrier + STM32 motion MCU, 4x driver, 15A bed MOS, multi-voltage
     fans. Mounts in Voron 0 with a printed mount/shim (community mounts exist on Printables).
   sources:
-  - https://github.com/FYSETC/Catalyst_Kit_V2.0 (hardware/ STEP + PinsOut.png + PDF3D)
+  - https://raw.githubusercontent.com/FYSETC/Catalyst_Kit_V2.0/main/hardware/CATALYST%20Board%20V2.0%20STEP.rar
+  - https://raw.githubusercontent.com/FYSETC/Catalyst_Kit_V2.0/main/hardware/CATALYST%20V2.0%20PinsOut.png
   - https://www.fysetc.com/products/fysetc-catalyst-motherboard-based-on-arm-a55-m4-support-spi-and-uart-for-tmc2209-voron-v0-high-quality-3d-printer-parts
-  confidence: low
-  notes: 'Confidence low — Tier-3 (unverified — measure before cutting). PCB length/width and hole pitch
-    NOT found in any authoritative source — measure the board or open hardware/CATALYST Board V2.0 STEP.rar.
-    Only confirmed: M3 4-corner holes (from PinsOut.png), Voron 0 mounting context, ~6 mm board stack
-    + 1.6 mm PCB. DO NOT design a mount from this entry without measuring. Mounting: Voron 0 dedicated
-    board (CM68 Cortex-A55 SBC carrier + STM32F401/F446, 4x stepstick). Designed to mount in the Voron
-    0 electronics location; the product page notes the V0 mount is 15 mm from plate, board adds 6 mm +
-    1.6 mm so a shim is used. 4 corner mounting holes visible on CATALYST V2.0 PinsOut.png. FYSETC did
-    NOT publish PCB length/width or hole pitch anywhere found; a CAD STEP (CATALYST Board V2.0 STEP.rar)
-    and an interactive 3D PDF exist in the repo but no dimensioned drawing. Left null rather than guessed.
-    Source: https://github.com/FYSETC/Catalyst_Kit_V2.0 (hardware/ STEP + PinsOut.png + PDF3D)'
+  confidence: high
+  notes: 'Confidence low -> high (re-verified 2026-12-07): pcb_length_mm null -> 133.75, pcb_width_mm
+    null -> 107.23, mount_pitch_x_mm null -> 36.92, mount_pitch_y_mm null -> 69.0, mount_holes_xy null
+    -> the 4 corners below, mount_hole_frame added (pcb_corner). Source: the vendor''s own CATALYST Board
+    V2.0 STEP.rar (hardware/, extracted with unrar) from https://github.com/FYSETC/Catalyst_Kit_V2.0
+    (main, fetched 2026-12-07), opened with cadquery/OCP. Main board solid bbox 107.229 x 133.750 x 1.607
+    mm (x=width axis, y=length axis in the vendor''s own frame -- swapped to the repo''s X=longer-edge
+    convention here). Found a clean 4-hole rectangle of r=1.6 mm (d=3.2 mm, matching mount_hole_dia_mm
+    already on file) cylindrical faces at vendor-frame (65.5,456.19), (65.5,419.272), (134.5,456.19),
+    (134.5,419.272) -- pitch 69.0 x 36.918 mm -- visually confirmed against the two pairs of large plated
+    mounting rings in CATALYST V2.0 PinsOut.png (top pair and a second pair ~37 mm below). A second,
+    separate 4-hole rectangle of r=1.9 mm (d=3.8 mm) exists more centrally (vendor-frame (73.3,359.9)/(73.3,415.7)/(109.0,359.9)/(109.0,415.7))
+    but is NOT this pattern -- diameter doesn''t match the documented M3/3.2 mm and it sits inboard of
+    the board edge, so it''s almost certainly the CM68 SBC module''s own mounting holes onto this carrier,
+    not how the carrier mounts into the Voron 0 bay; left unrecorded. pcb_thickness_mm 1.6 confirmed (solid
+    z-span 1.607 mm). standoff_height_mm / component_height_top_mm left null: an unlabeled ~40x60x11 mm
+    solid floats 5.12-16.12 mm above the board top in the STEP (consistent with the already-noted "~6
+    mm board stack"), plausibly the CM68 module, but the STEP carries no component names/XCAF labels
+    to confirm its identity, so it is not recorded as a field value. Mounting: Voron 0 dedicated board
+    (CM68 Cortex-A55 SBC carrier + STM32F401/F446, 4x stepstick); the product page notes the V0 mount
+    is 15 mm from plate, board adds ~6 mm + 1.6 mm so a shim is used.'
 - id: fysetc_sb_can_toolhead
   name: SB CAN Toolhead (V1.1 / V1.3)
   manufacturer: Fysetc
   category: toolhead_can
   mount_location: toolhead
-  pcb_length_mm: null
-  pcb_width_mm: null
+  pcb_length_mm: 47.32
+  pcb_width_mm: 39.03
   pcb_thickness_mm: 1.6
   mount_screw: M3
   mount_hole_dia_mm: 3.2
-  mount_pattern: rectangular
-  mount_pitch_x_mm: null
-  mount_pitch_y_mm: null
+  mount_pattern: 2-hole
+  mount_pitch_x_mm: 11.98
+  mount_pitch_y_mm: 12.77
   mount_hole_count: 2
-  mount_holes_xy: null
+  mount_holes_xy:
+  - - 10.19
+    - 14.29
+  - - 22.17
+    - 27.06
+  mount_hole_frame: pcb_corner
   mount_inset_from_edge_mm: null
   standoff_height_mm: null
   component_height_top_mm: null
   connector_notes: STM32F072, onboard 2209, ADXL345, Micro-USB (firmware/DFU), HE0 (XH2.54 2P, 4A), CAN.
     Mounts behind the Stealthburner front; 2.5 m 4-core CAN cable included.
   sources:
-  - https://github.com/FYSETC/FYSETC_SB_CAN_TOOLHEAD (DXF + STEP, SB CAN TollHead V1.1 Position.pdf)
+  - https://raw.githubusercontent.com/FYSETC/FYSETC_SB_CAN_TOOLHEAD/master/SB%20CAN%20TOOLHEAD%20V1.1.DXF
+  - https://raw.githubusercontent.com/FYSETC/FYSETC_SB_CAN_TOOLHEAD/master/SB%20CAN%20TOOLHEAD%20V1.1.step
   - https://wiki.fysetc.com/SB%20CAN%20ToolHead/
-  confidence: low
-  notes: 'Confidence low — Tier-3 (unverified — measure before cutting). Footprint = Voron Stealthburner
-    SB-board (2x M3 heat-set holes) per wiki install text — call out as a copied/standard Stealthburner
-    footprint. Exact PCB size and 2-hole spacing NOT reliably extracted; pull from SB CAN TOOLHEAD V1.1.DXF
-    / V1.3.step or measure before use. Mounting: STM32F072 Stealthburner CAN toolhead board (onboard TMC2209
-    + ADXL345), the FYSETC equivalent of the BTT EBB SB2209/SB2240 class. Wiki install step states "Your
-    Stealthburner should have two holes with heat inserts on" — i.e. it mounts to the standard Voron Stealthburner
-    toolhead with 2x M3 heat-set inserts (the Stealthburner SB-board footprint). FYSETC ships SB CAN TOOLHEAD
-    V1.1.DXF and V1.1/V1.3 STEP files, but no dimensioned drawing; the DXF/STEP geometry was too noisy
-    (cable model included) to extract a reliable PCB outline or exact 2-hole spacing here, so length/width
-    and pitch are null. Source: https://github.com/FYSETC/FYSETC_SB_CAN_TOOLHEAD (DXF + STEP, SB CAN TollHead
-    V1.1 Position.pdf)'
+  confidence: high
+  notes: 'Confidence low -> high (re-verified 2026-12-07): pcb_length_mm null -> 47.32, pcb_width_mm null
+    -> 39.03, mount_pattern rectangular -> 2-hole, mount_pitch_x_mm null -> 11.98, mount_pitch_y_mm null
+    -> 12.77, mount_holes_xy null -> [[10.19,14.29],[22.17,27.06]], mount_hole_frame added (pcb_corner).
+    Source: the vendor''s own DXF and STEP from https://github.com/FYSETC/FYSETC_SB_CAN_TOOLHEAD (master,
+    fetched 2026-12-07), parsed directly (ezdxf for the DXF KeepOutLayer board outline + PadHoleLayer/MultiLayer
+    pad circles; OCP/cadquery for the STEP solid bbox). KeepOutLayer outline bbox 47.42 x 39.03 mm agrees
+    with the 3D solid bbox 47.316 x 39.031 x 1.804 mm to within 0.1 mm; used the solid (vendor 3D solid
+    ranks above drawing-view geometry per repo policy). Two plated M3-clearance pads (1.6 mm radius inside
+    a 3.0 mm copper ring, i.e. grounded mounting holes) at local (pcb-corner frame) (10.19,14.29) and
+    (22.17,27.06) -> pitch 11.98 x 12.77 mm, matching mount_hole_dia_mm=3.2 already on file. A third PadHoleLayer
+    hole at local (42.58,15.12), r=1.524 mm (non-plated, no copper ring), is NOT part of the mounting
+    pattern -- likely a component lead or tooling hole, left unused. Cross-checked against this repo''s
+    own hartk_stealthburner_toolhead_pcb (controller_boards/community.yaml): pitch 11.98 x 12.77, holes
+    [[10.22,14.1],[22.2,26.87]] -- matches within 0.2 mm, confirming the wiki install text''s claim ("Your
+    Stealthburner should have two holes with heat inserts on") that this board reuses the standard HartK/VoronDesign
+    Stealthburner toolhead PCB mounting footprint. Mounting: STM32F072 Stealthburner CAN toolhead board
+    (onboard TMC2209 + ADXL345), the FYSETC equivalent of the BTT EBB SB2209/SB2240 class.'
 - id: fysetc_ucan_v1_0
   name: UCAN V1.0
   manufacturer: Fysetc
   category: usb_can_bridge
   mount_location: bay
-  pcb_length_mm: null
-  pcb_width_mm: null
+  pcb_length_mm: 55.0
+  pcb_width_mm: 15.93
   pcb_thickness_mm: 1.6
-  mount_screw: null
-  mount_hole_dia_mm: null
-  mount_pattern: other
-  mount_pitch_x_mm: null
-  mount_pitch_y_mm: null
-  mount_hole_count: 0
-  mount_holes_xy: null
+  mount_screw: M3
+  mount_hole_dia_mm: 3.2
+  mount_pattern: rectangular
+  mount_pitch_x_mm: 30.56
+  mount_pitch_y_mm: 12.88
+  mount_hole_count: 4
+  mount_holes_xy:
+  - - 10.46
+    - 1.52
+  - - 41.02
+    - 1.52
+  - - 41.02
+    - 14.4
+  - - 10.46
+    - 14.4
+  mount_hole_frame: pcb_corner
   mount_inset_from_edge_mm: null
   standoff_height_mm: null
   component_height_top_mm: null
-  connector_notes: USB-C (PA11/PA12) one end, CAN (PA8/PA9) the other, status LEDs. No mounting hardware.
+  connector_notes: USB-C (PA11/PA12) one end, CAN (PA8/PA9) the other, status LEDs.
   sources:
+  - https://raw.githubusercontent.com/FYSETC/UCAN/main/CAD/UCAN_%20V1.0.step
+  - https://raw.githubusercontent.com/FYSETC/UCAN/main/Hardware/UCAN%20V1.0%20Component%20Position.pdf
   - https://wiki.fysetc.com/UCAN/
-  - https://github.com/FYSETC/UCAN (CAD/UCAN_ V1.0.step, Hardware/UCAN V1.0 Component Position.pdf)
   - https://www.fysetc.com/products/fysetc-ucan-board
-  confidence: low
-  notes: 'Confidence low — Tier-3 (unverified — measure before cutting). No mounting pattern (dongle)
-    — high-confidence there are no screw holes per the position drawing. PCB length/width NOT published;
-    open CAD/UCAN_ V1.0.step or measure. Typical units of this class are roughly 36 x 12 mm but THIS IS
-    NOT VENDOR-CONFIRMED — left null. Mounting: Small open-source USB-C-to-CAN bridge dongle (STM32F072CBT6,
-    candleLight firmware). It is a long, thin USB-stick-form board with USB-C on one end and a CAN connector/JST
-    on the other. The Component Position drawing shows NO dedicated screw mounting holes (the large circles
-    on the silk are corner copper/keepout zones, not mounting holes) — this is a free-floating dongle,
-    not a panel-mount board. PCB outline dimensions are not published in any spec line; a UCAN_ V1.0.step
-    CAD file exists in the repo but raw extraction was unreliable. Source: https://wiki.fysetc.com/UCAN/'
+  confidence: high
+  notes: 'Confidence low -> high (re-verified 2026-12-07): CORRECTION, not just an upgrade -- the previous
+    "no mounting hardware" conclusion was wrong. pcb_length_mm null -> 55.0, pcb_width_mm null -> 15.93,
+    mount_screw null -> M3, mount_hole_dia_mm null -> 3.2, mount_pattern other -> rectangular, mount_pitch_x_mm
+    null -> 30.56, mount_pitch_y_mm null -> 12.88, mount_hole_count 0 -> 4, mount_holes_xy null -> the
+    4 corners below, mount_hole_frame added (pcb_corner). Source: the vendor''s own CAD/UCAN_ V1.0.step
+    from https://github.com/FYSETC/UCAN (main, fetched 2026-12-07), opened with cadquery/OCP -- a single
+    bare-board solid, bbox 54.998 x 15.926 x 1.590 mm. BRepAdaptor cylindrical-face scan of that solid
+    found exactly 4 through-holes (full 1.59 mm board depth) of r=1.6 mm (d=3.2 mm, M3 clearance) forming
+    a clean rectangle at vendor-frame (40.740,81.331), (71.298,81.331), (71.298,94.209), (40.740,94.209)
+    -- symmetric 1.524 mm inset from both long edges, pitch 30.558 x 12.878 mm -- clearly distinguishable
+    from ~20 other, much smaller (r 0.35-0.70 mm) component-lead/via holes nearby. These line up with the
+    large light-grey pad shapes drawn inside the board''s two narrow "waist" notches in Hardware/UCAN V1.0
+    Component Position.pdf, which the prior note (without checking the STEP) read as "corner copper/keepout
+    zones, not mounting holes" -- that reading was a guess from the 2D silkscreen render; the vendor 3D
+    solid (which ranks above drawing-view geometry per repo policy) shows unambiguous full-depth holes
+    there, consistent with a thumbdrive-style retention clip engaging the waist notches. Mounting: small
+    open-source USB-C-to-CAN bridge dongle (STM32F072CBT6, candleLight firmware), long thin USB-stick-form
+    board, USB-C one end / CAN connector the other.'
 - id: fysetc_mini12864_rgb_v2_1
   name: Mini12864 Panel (RGB) V2.1
   manufacturer: Fysetc
