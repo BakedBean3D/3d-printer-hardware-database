@@ -99,6 +99,9 @@
   - https://github.com/MotorDynamicsLab/Nitehawk-SB/blob/master/Hardware/Nitehawk-SB_V1.5_3D%20Layout.pdf
   - https://docs.ldomotors.com/en/Toolboard/nitehawk-sb
   confidence: low
+  reverify:
+    checked: '2026-12-14'
+    outcome: unpublished
   notes: 'Confidence low — Tier-3 (unverified — measure before cutting). Mounting is via the Stealthburner
     body, not a board-edge hole pattern. PCB outline + exact hole XY UNVERIFIED -- extract from the repo
     STEP / dimensioned Layout.pdf in CAD, or use the HartK Stealthburner_Toolhead_PCB reference footprint.
@@ -107,7 +110,18 @@
     Stealthburner printed body (M3 into the SB fan housing), NOT a stepper bolt circle or a simple rectangular
     pattern. PCB is 1.6 mm thick (confirmed from STEP z-layer). No KiCad source published; the shipped
     STEP is a full toolhead assembly, so clean outline/hole XY could not be machine-extracted. Source:
-    https://github.com/MotorDynamicsLab/Nitehawk-SB'
+    https://github.com/MotorDynamicsLab/Nitehawk-SB
+
+    Re-verified 2026-12-14: cloned the repo directly (CAD/Nitehawk-SB_V1.4_PCB.step, Hardware/Nitehawk-SB_V1.5_3D
+    Model.step, Hardware/Nitehawk-SB_V1.5_3D Layout.pdf, and the Top/Bottom render JPGs all present). No
+    FreeCAD/OpenCascade is available in this sandboxed environment, so the STEP solids still cannot be
+    measured here (same limitation as fysetc_catalyst_v2_0); "...3D Layout.pdf" is an interactive 3D-annotation
+    PDF that renders blank under plain text/static extraction. The Top/Bottom JPG renders visually confirm
+    the board clips into the Stealthburner body with the HartK-style two-piece SB mounting (matches existing
+    notes) but carry no printed dimension callouts. https://docs.ldomotors.com/en/Toolboard/nitehawk-sb
+    could not be reached from this session (domain not on the network allowlist) — flagging for a session
+    with that domain allowed, or for the STEP to be opened in real CAD software, rather than guessing.
+    Conclusion unchanged; fields stay null.'
 - id: ldo_nitehawk_36
   name: LDO Nitehawk-36
   manufacturer: LDO Motors
