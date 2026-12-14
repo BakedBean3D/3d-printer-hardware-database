@@ -342,6 +342,9 @@
   - https://github.com/FYSETC/Catalyst_Kit_V2.0 (hardware/ STEP + PinsOut.png + PDF3D)
   - https://www.fysetc.com/products/fysetc-catalyst-motherboard-based-on-arm-a55-m4-support-spi-and-uart-for-tmc2209-voron-v0-high-quality-3d-printer-parts
   confidence: low
+  reverify:
+    checked: '2026-12-14'
+    outcome: unpublished
   notes: 'Confidence low — Tier-3 (unverified — measure before cutting). PCB length/width and hole pitch
     NOT found in any authoritative source — measure the board or open hardware/CATALYST Board V2.0 STEP.rar.
     Only confirmed: M3 4-corner holes (from PinsOut.png), Voron 0 mounting context, ~6 mm board stack
@@ -351,7 +354,18 @@
     1.6 mm so a shim is used. 4 corner mounting holes visible on CATALYST V2.0 PinsOut.png. FYSETC did
     NOT publish PCB length/width or hole pitch anywhere found; a CAD STEP (CATALYST Board V2.0 STEP.rar)
     and an interactive 3D PDF exist in the repo but no dimensioned drawing. Left null rather than guessed.
-    Source: https://github.com/FYSETC/Catalyst_Kit_V2.0 (hardware/ STEP + PinsOut.png + PDF3D)'
+    Source: https://github.com/FYSETC/Catalyst_Kit_V2.0 (hardware/ STEP + PinsOut.png + PDF3D)
+
+    Re-verified 2026-12-14: cloned the repo directly and extracted "CATALYST Board V2.0 STEP.rar" (23 MB
+    STEP). No FreeCAD/OpenCascade is available in this environment to resolve STEP placement transforms,
+    so dimensions could not be measured from the solid here; a naive bounding-box pass over raw CARTESIAN_POINT
+    coordinates (ignoring placement transforms) returned an implausible ~1157 x 505 x 90 mm extent, which
+    confirms that shortcut is unreliable and was discarded rather than reported as a measurement. PinsOut.png
+    and the newly-noticed "CATALYST V2.1 位号图.pdf" component-placement sheet both confirm the 4 corner
+    M3 pads and the Pi-style mounting-ear cutout visually but carry no printed dimension text; "CATALYST
+    V2.0 PDF3D.pdf" has no extractable dimension text either (binary 3D annotation data only). Conclusion
+    unchanged: PCB outline and hole pitch remain unpublished in any form measurable from this environment;
+    opening the STEP in real CAD software or measuring the physical board is still required before cutting.'
 - id: fysetc_sb_can_toolhead
   name: SB CAN Toolhead (V1.1 / V1.3)
   manufacturer: Fysetc
@@ -376,6 +390,9 @@
   - https://github.com/FYSETC/FYSETC_SB_CAN_TOOLHEAD (DXF + STEP, SB CAN TollHead V1.1 Position.pdf)
   - https://wiki.fysetc.com/SB%20CAN%20ToolHead/
   confidence: low
+  reverify:
+    checked: '2026-12-14'
+    outcome: unpublished
   notes: 'Confidence low — Tier-3 (unverified — measure before cutting). Footprint = Voron Stealthburner
     SB-board (2x M3 heat-set holes) per wiki install text — call out as a copied/standard Stealthburner
     footprint. Exact PCB size and 2-hole spacing NOT reliably extracted; pull from SB CAN TOOLHEAD V1.1.DXF
@@ -386,7 +403,21 @@
     V1.1.DXF and V1.1/V1.3 STEP files, but no dimensioned drawing; the DXF/STEP geometry was too noisy
     (cable model included) to extract a reliable PCB outline or exact 2-hole spacing here, so length/width
     and pitch are null. Source: https://github.com/FYSETC/FYSETC_SB_CAN_TOOLHEAD (DXF + STEP, SB CAN TollHead
-    V1.1 Position.pdf)'
+    V1.1 Position.pdf)
+
+    Re-verified 2026-12-14: cloned the repo and parsed "SB CAN TOOLHEAD V1.1.DXF" (plain-text AutoCAD 2004
+    exchange format) directly. It has no CIRCLE entities at all; the only through-hole geometry sits on
+    "PadHoleLayer" as 3 ACIS REGION/HATCH pairs with seed points (224.950, 70.693), (204.543, 82.639) and
+    (192.561, 69.865) in drawing units — pairwise spacing ~23.6/17.5/32.4 mm. These are NOT reliably
+    identifiable as the 2 M3 mount holes versus ordinary component through-hole pads (PadHoleLayer appears
+    to hold all plated pad holes on the board, not just mechanical mounts), so none of the three points
+    or distances were promoted into mount_holes_xy/mount_pitch_*_mm — doing so risked mislabeling a
+    component pad as a mounting hole. Also vector-parsed "SB CAN TollHead V1.1 Position.pdf" with pdfplumber:
+    the two bold ~16-17 mm circles visible in the rendered page are large through-hole component courtyards
+    (inductor/connector footprints), not M3 holes, and carry no dimension text either. TEXT entities in
+    the DXF are all net/pin labels (PA8, GND, 5V, …), none naming a mount hole. Conclusion unchanged:
+    PCB outline and exact hole spacing remain unpublished/unverified; candidate hole coordinates recorded
+    here for a future pass with real CAD tooling, not written into the schema.'
 - id: fysetc_ucan_v1_0
   name: UCAN V1.0
   manufacturer: Fysetc
@@ -411,6 +442,9 @@
   - https://github.com/FYSETC/UCAN (CAD/UCAN_ V1.0.step, Hardware/UCAN V1.0 Component Position.pdf)
   - https://www.fysetc.com/products/fysetc-ucan-board
   confidence: low
+  reverify:
+    checked: '2026-12-14'
+    outcome: unpublished
   notes: 'Confidence low — Tier-3 (unverified — measure before cutting). No mounting pattern (dongle)
     — high-confidence there are no screw holes per the position drawing. PCB length/width NOT published;
     open CAD/UCAN_ V1.0.step or measure. Typical units of this class are roughly 36 x 12 mm but THIS IS
@@ -419,7 +453,16 @@
     on the other. The Component Position drawing shows NO dedicated screw mounting holes (the large circles
     on the silk are corner copper/keepout zones, not mounting holes) — this is a free-floating dongle,
     not a panel-mount board. PCB outline dimensions are not published in any spec line; a UCAN_ V1.0.step
-    CAD file exists in the repo but raw extraction was unreliable. Source: https://wiki.fysetc.com/UCAN/'
+    CAD file exists in the repo but raw extraction was unreliable. Source: https://wiki.fysetc.com/UCAN/
+
+    Re-verified 2026-12-14: cloned the repo and vector-parsed "UCAN V1.0 Component Position.pdf" with
+    pdfplumber (reads the PDF''s real embedded vector paths, not just rendered pixels). Every near-circular
+    path on the page is <=15 pt (~5.3 mm) in diameter and sits in a small cluster with 3-4 siblings — the
+    signature of a connector/header pad footprint, not an isolated mounting hole. No single large isolated
+    circle (the ~9 pt / 3.2 mm M3-hole size, alone) exists anywhere on the sheet. This is a stronger,
+    vector-level confirmation of the existing "no mounting holes" conclusion (previously based on visual
+    read of the rendered drawing alone). PCB outline length/width still is not given anywhere on the sheet
+    or in the STEP (no CAD tooling available here to resolve the STEP''s placement transforms); kept null.'
 - id: fysetc_mini12864_rgb_v2_1
   name: Mini12864 Panel (RGB) V2.1
   manufacturer: Fysetc
