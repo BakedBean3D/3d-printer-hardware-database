@@ -64,7 +64,7 @@
 | Cheetah V2.0 | Fysetc | mainboard | bay | 101.5×72.0 | 1.6 | M3 | rectangular | — | 4 | medium |
 | Cheetah V3.0 | Fysetc | mainboard | bay | 101.4×73.41 | 1.6 | M3 | other | — | 5 | high |
 | ERB (Enraged Rabbit Burrow Board) | Fysetc | toolhead_can | frame | 91.0×35.0 | 1.6 | M3 | other | — | — | medium |
-| Mini12864 Panel (RGB) V2.1 | Fysetc | accessory | frame | 104.99×47.0 | 1.6 | M3 | rectangular | 93.0×41.0 | 4 | high |
+| Mini12864 Panel (RGB) V2.1 | Fysetc | accessory | housed | 104.99×47.0 | 1.6 | M3 | rectangular | 93.0×41.0 | 4 | high |
 | S6 V1.2 | Fysetc | mainboard | bay | 117.0×87.0 | 1.6 | M3 | rectangular | — | — | medium |
 | SB CAN Toolhead (V1.1 / V1.3) | Fysetc | toolhead_can | toolhead | — | 1.6 | M3 | rectangular | — | 2 | low |
 | Spider King V1.0 | Fysetc | mainboard | bay | 177.0×108.0 | 1.6 | M3 | rectangular | — | — | medium |
@@ -121,7 +121,7 @@
 | Raspberry Pi 5 | Raspberry Pi | sbc | bay | 85.0×56.0 | 1.6 | M2.5 | rectangular | 58.0×49.0 | 4 | high |
 | Sabrent HB-UMP3 4-port USB 3.0 hub with individual power switches | Sabrent | usb_hub | bay | 87.4×37.6 | 15.7 | — | none | — | — | medium |
 | Slice Engineering PT1000/PT100 RTD amplifier (does not exist as a PCB) | Slice Engineering | thermocouple_amp | bay | — | — | — | other | — | 0 | low |
-| ERCF EASY-BRD | Tircown | ercf | frame | 90.8×35.56 | 1.6 | M3 | L-shaped | — | 3 | high |
+| ERCF EASY-BRD | Tircown | ercf | housed | 90.8×35.56 | 1.6 | M3 | L-shaped | — | 3 | high |
 | Stealthburner Neopixel LED (Mini Button PCB) | VoronDesign | accessory | toolhead | — | 1.6 | none | none | — | 0 | low |
 | ESP32 WLED Hub | bartlammers | accessory | bay | 70.0×60.0 | 1.6 | M3 | rectangular | 60.0×50.0 | 4 | high |
 | Binky ERCF Encoder | mneuhaus | sensor | housed | 34.0×10.0 | — | M2 | other | — | 1 | high |
@@ -641,12 +641,12 @@ Re-verified 2026-10-12: global.bttwiki.com is network-egress-blocked this sessio
 
 ### Mini12864 Panel (RGB) V2.1  ·  `fysetc_mini12864_rgb_v2_1`
 
-- **Category:** accessory · **Mounts on:** frame · **Confidence:** high · **Source file:** `fysetc.yaml`
+- **Category:** accessory · **Mounts on:** housed · **Confidence:** high · **Source file:** `fysetc.yaml`
 - **PCB:** 104.99 × 47.0 mm, 1.6 mm thick
 - **Mounting:** 4× M3 (Ø3.2), rectangular, pitch 93.0×41.0 mm
   - holes (x,y mm): [[6.0, 3.0], [99.0, 3.0], [6.0, 44.0], [99.0, 44.0]]
 - **Connectors:** Sitronix ST7567 128x64 LCD with RGB indicator, SD card slot (side or vertical), SPI to host, 2x EXP ribbon headers. 3D-printable case/mount STLs available.
-- **Notes:** CORRECTED 2026-07-24: pitch_x/pitch_y were swapped relative to this record's own pcb_length_mm(104.99)/pcb_width_mm(47) convention -- old pitch_y=93 exceeded the 47 mm width outright (impossible). Re-read the vendor dimension drawing (12864mini(RGB)_V2.1_dwg.pdf): the panel is drawn tall/narrow, with "93" dimensioning the VERTICAL (long-axis) hole spacing and "41" the HORIZONTAL (short-axis) spacing -- i.e. pitch_x=93 (along the 104.99 mm length), pitch_y=41 (along the 47 mm width). Both headline numbers (41, 93) were already correct in the prior record; only the x/y axis assignment was backwards. holes_xy added (medium confidence, assumed symmetric centering): x margins (104.99-93)/2=5.995≈6.0 mm, y margins (47-41)/2=3.0 mm exact -> corners (6,3),(99,3),(6,44),(99,44). Confidence high on length/width/pitch magnitudes (read directly off the vendor drawing); medium on the exact holes_xy corner precision (inset symmetry assumed, not separately dimensioned on the drawing). Standard Mini12864 footprint — interchangeable with BTT/Voron Mini12864 mounts. Hole diameter (3.2) inferred, not annotated. V2.0 shares the same outline (separate dwg in repo). Source: https://raw.githubusercontent.com/FYSETC/FYSETC-Mini-12864-Panel/master/hardware/V2.1/12864mini%EF%BC%88RGB%EF%BC%89_V2.1_dwg.pdf
+- **Notes:** Location housed (owner ruling 2026-12-19): the display seats in the printer's own printed display case, so no separate mount is made for it. CORRECTED 2026-07-24: pitch_x/pitch_y were swapped relative to this record's own pcb_length_mm(104.99)/pcb_width_mm(47) convention -- old pitch_y=93 exceeded the 47 mm width outright (impossible). Re-read the vendor dimension drawing (12864mini(RGB)_V2.1_dwg.pdf): the panel is drawn tall/narrow, with "93" dimensioning the VERTICAL (long-axis) hole spacing and "41" the HORIZONTAL (short-axis) spacing -- i.e. pitch_x=93 (along the 104.99 mm length), pitch_y=41 (along the 47 mm width). Both headline numbers (41, 93) were already correct in the prior record; only the x/y axis assignment was backwards. holes_xy added (medium confidence, assumed symmetric centering): x margins (104.99-93)/2=5.995≈6.0 mm, y margins (47-41)/2=3.0 mm exact -> corners (6,3),(99,3),(6,44),(99,44). Confidence high on length/width/pitch magnitudes (read directly off the vendor drawing); medium on the exact holes_xy corner precision (inset symmetry assumed, not separately dimensioned on the drawing). Standard Mini12864 footprint — interchangeable with BTT/Voron Mini12864 mounts. Hole diameter (3.2) inferred, not annotated. V2.0 shares the same outline (separate dwg in repo). Source: https://raw.githubusercontent.com/FYSETC/FYSETC-Mini-12864-Panel/master/hardware/V2.1/12864mini%EF%BC%88RGB%EF%BC%89_V2.1_dwg.pdf
 - src: https://github.com/FYSETC/FYSETC-Mini-12864-Panel (hardware/V2.1/12864mini(RGB)_V2.1_dwg.pdf)
 - src: https://wiki.fysetc.com/Mini12864_Panel/
 
@@ -1273,12 +1273,12 @@ Re-verified 2026-10-12: global.bttwiki.com is network-egress-blocked this sessio
 
 ### ERCF EASY-BRD  ·  `ercf_easy_brd`
 
-- **Category:** ercf · **Mounts on:** frame · **Confidence:** high · **Source file:** `community.yaml`
+- **Category:** ercf · **Mounts on:** housed · **Confidence:** high · **Source file:** `community.yaml`
 - **PCB:** 90.8 × 35.56 mm, 1.6 mm thick
 - **Mounting:** 3× M3 (Ø3.2), L-shaped, pitch —×— mm
   - holes (x,y mm): [[86.995, 3.81], [49.53, 3.81], [13.335, 30.48]]
 - **Connectors:** Standalone ERCF breakout for Klipper: 2x TMC2209 stepper driver sockets, 1x servo (5V regulator), 3x endstop/sensor inputs, Seeeduino XIAO MCU socket. Outline is a rounded-corner rectangle ~90.8x35.56mm with small notch/step at corners. Three M3 holes: two along bottom edge (y~3.81), one upper-left (y~30.48) -> L/triangular pattern.
-- **Notes:** Tier-1: measured from Edge.Cuts in Kicad/ercf-easy-brd.kicad_pcb (KiCad 5.1, v20171130). X 76.835..167.64, Y 107.95..143.51. Three MountingHole_3.2mm_M3 footprints: H1(163.83,139.7), H2(90.17,113.03), H3(126.365,139.7). Origin set to physical bottom-left = (minX=76.835, maxY=143.51), KiCad Y inverted. Outline has small asymmetric corner steps (76.835 vs 78.74 / 79.375; 167.64 vs 165.735 / 165.1) so usable rect is slightly under nominal. Shares the same 'Rabbit Burrow' mount footprint as the FYSETC ERB (also ~91x35mm), corroborating the outline. Mellow resells this exact Tircown design as the EasyERCFbrd / FLY-ERCF.
+- **Notes:** Location housed (owner ruling 2026-12-19): the board seats in the ERCF's printed 'Rabbit Burrow' holder, which is designed around it, so no separate mount is made for it. Tier-1: measured from Edge.Cuts in Kicad/ercf-easy-brd.kicad_pcb (KiCad 5.1, v20171130). X 76.835..167.64, Y 107.95..143.51. Three MountingHole_3.2mm_M3 footprints: H1(163.83,139.7), H2(90.17,113.03), H3(126.365,139.7). Origin set to physical bottom-left = (minX=76.835, maxY=143.51), KiCad Y inverted. Outline has small asymmetric corner steps (76.835 vs 78.74 / 79.375; 167.64 vs 165.735 / 165.1) so usable rect is slightly under nominal. Shares the same 'Rabbit Burrow' mount footprint as the FYSETC ERB (also ~91x35mm), corroborating the outline. Mellow resells this exact Tircown design as the EasyERCFbrd / FLY-ERCF.
 - src: https://raw.githubusercontent.com/Tircown/ERCF-easy-brd/main/Kicad/ercf-easy-brd.kicad_pcb
 - src: https://github.com/Tircown/ERCF-easy-brd
 

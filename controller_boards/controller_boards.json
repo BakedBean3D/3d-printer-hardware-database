@@ -1377,7 +1377,7 @@
     "name": "ERCF EASY-BRD",
     "manufacturer": "Tircown",
     "category": "ercf",
-    "mount_location": "frame",
+    "mount_location": "housed",
     "pcb_length_mm": 90.8,
     "pcb_width_mm": 35.56,
     "pcb_thickness_mm": 1.6,
@@ -1410,7 +1410,7 @@
       "https://github.com/Tircown/ERCF-easy-brd"
     ],
     "confidence": "high",
-    "notes": "Tier-1: measured from Edge.Cuts in Kicad/ercf-easy-brd.kicad_pcb (KiCad 5.1, v20171130). X 76.835..167.64, Y 107.95..143.51. Three MountingHole_3.2mm_M3 footprints: H1(163.83,139.7), H2(90.17,113.03), H3(126.365,139.7). Origin set to physical bottom-left = (minX=76.835, maxY=143.51), KiCad Y inverted. Outline has small asymmetric corner steps (76.835 vs 78.74 / 79.375; 167.64 vs 165.735 / 165.1) so usable rect is slightly under nominal. Shares the same 'Rabbit Burrow' mount footprint as the FYSETC ERB (also ~91x35mm), corroborating the outline. Mellow resells this exact Tircown design as the EasyERCFbrd / FLY-ERCF.",
+    "notes": "Location housed (owner ruling 2026-12-19): the board seats in the ERCF's printed 'Rabbit Burrow' holder, which is designed around it, so no separate mount is made for it. Tier-1: measured from Edge.Cuts in Kicad/ercf-easy-brd.kicad_pcb (KiCad 5.1, v20171130). X 76.835..167.64, Y 107.95..143.51. Three MountingHole_3.2mm_M3 footprints: H1(163.83,139.7), H2(90.17,113.03), H3(126.365,139.7). Origin set to physical bottom-left = (minX=76.835, maxY=143.51), KiCad Y inverted. Outline has small asymmetric corner steps (76.835 vs 78.74 / 79.375; 167.64 vs 165.735 / 165.1) so usable rect is slightly under nominal. Shares the same 'Rabbit Burrow' mount footprint as the FYSETC ERB (also ~91x35mm), corroborating the outline. Mellow resells this exact Tircown design as the EasyERCFbrd / FLY-ERCF.",
     "_source_file": "community.yaml"
   },
   {
@@ -2468,7 +2468,7 @@
     "name": "Mini12864 Panel (RGB) V2.1",
     "manufacturer": "Fysetc",
     "category": "accessory",
-    "mount_location": "frame",
+    "mount_location": "housed",
     "pcb_length_mm": 104.99,
     "pcb_width_mm": 47.0,
     "pcb_thickness_mm": 1.6,
@@ -2505,7 +2505,7 @@
       "https://wiki.fysetc.com/Mini12864_Panel/"
     ],
     "confidence": "high",
-    "notes": "CORRECTED 2026-07-24: pitch_x/pitch_y were swapped relative to this record's own pcb_length_mm(104.99)/pcb_width_mm(47) convention -- old pitch_y=93 exceeded the 47 mm width outright (impossible). Re-read the vendor dimension drawing (12864mini(RGB)_V2.1_dwg.pdf): the panel is drawn tall/narrow, with \"93\" dimensioning the VERTICAL (long-axis) hole spacing and \"41\" the HORIZONTAL (short-axis) spacing -- i.e. pitch_x=93 (along the 104.99 mm length), pitch_y=41 (along the 47 mm width). Both headline numbers (41, 93) were already correct in the prior record; only the x/y axis assignment was backwards. holes_xy added (medium confidence, assumed symmetric centering): x margins (104.99-93)/2=5.995\u22486.0 mm, y margins (47-41)/2=3.0 mm exact -> corners (6,3),(99,3),(6,44),(99,44). Confidence high on length/width/pitch magnitudes (read directly off the vendor drawing); medium on the exact holes_xy corner precision (inset symmetry assumed, not separately dimensioned on the drawing). Standard Mini12864 footprint \u2014 interchangeable with BTT/Voron Mini12864 mounts. Hole diameter (3.2) inferred, not annotated. V2.0 shares the same outline (separate dwg in repo). Source: https://raw.githubusercontent.com/FYSETC/FYSETC-Mini-12864-Panel/master/hardware/V2.1/12864mini%EF%BC%88RGB%EF%BC%89_V2.1_dwg.pdf",
+    "notes": "Location housed (owner ruling 2026-12-19): the display seats in the printer's own printed display case, so no separate mount is made for it. CORRECTED 2026-07-24: pitch_x/pitch_y were swapped relative to this record's own pcb_length_mm(104.99)/pcb_width_mm(47) convention -- old pitch_y=93 exceeded the 47 mm width outright (impossible). Re-read the vendor dimension drawing (12864mini(RGB)_V2.1_dwg.pdf): the panel is drawn tall/narrow, with \"93\" dimensioning the VERTICAL (long-axis) hole spacing and \"41\" the HORIZONTAL (short-axis) spacing -- i.e. pitch_x=93 (along the 104.99 mm length), pitch_y=41 (along the 47 mm width). Both headline numbers (41, 93) were already correct in the prior record; only the x/y axis assignment was backwards. holes_xy added (medium confidence, assumed symmetric centering): x margins (104.99-93)/2=5.995\u22486.0 mm, y margins (47-41)/2=3.0 mm exact -> corners (6,3),(99,3),(6,44),(99,44). Confidence high on length/width/pitch magnitudes (read directly off the vendor drawing); medium on the exact holes_xy corner precision (inset symmetry assumed, not separately dimensioned on the drawing). Standard Mini12864 footprint \u2014 interchangeable with BTT/Voron Mini12864 mounts. Hole diameter (3.2) inferred, not annotated. V2.0 shares the same outline (separate dwg in repo). Source: https://raw.githubusercontent.com/FYSETC/FYSETC-Mini-12864-Panel/master/hardware/V2.1/12864mini%EF%BC%88RGB%EF%BC%89_V2.1_dwg.pdf",
     "_source_file": "fysetc.yaml"
   },
   {
