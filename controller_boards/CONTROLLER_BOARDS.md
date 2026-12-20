@@ -2,8 +2,8 @@
 
 **Generated** from the per-manufacturer `*.yaml` in this directory — do not hand-edit; run `python controller_boards/gen.py`. The YAML files are the source of truth.
 
-- **Total boards:** 106
-- **Confidence:** 66 high · 25 medium · 15 low
+- **Total boards:** 107
+- **Confidence:** 67 high · 25 medium · 15 low
 - **Aggregate for code:** `controller_boards.json`
 - **License:** data under ODbL-1.0 (database) + DbCL-1.0 (contents), © BakedBean3D. See [`DATA_LICENSE.md`](../DATA_LICENSE.md).
 
@@ -27,6 +27,7 @@
 | BTT Relay V1.2 module | BigTreeTech | relay | bay | 80.32×36.19 | 1.6 | M3 | rectangular | 74.17×29.21 | 4 | high |
 | BTT S2DW V1.0 (LIS2DW, USB-C) | BigTreeTech | accelerometer | toolhead | 28.25×15.5 | 1.6 | M3 | 2-hole | 15.5×— | 2 | high |
 | BTT Smart Filament Sensor (SFS) V1.0 | BigTreeTech | sensor | frame | 75.0×30.0 | — | M3 | rectangular | 56.75×20.35 | 4 | high |
+| BTT Smart Filament Sensor (SFS) V2.0 | BigTreeTech | sensor | frame | 53.1×27.3 | — | M3 | L-shaped | 24.7×12.4 | 3 | high |
 | BTT TMC5160T Plus V1.0 external high-power stepper driver | BigTreeTech | driver_module | bay | 50.0×50.0 | 1.6 | M3 | rectangular | 42.0×42.0 | 4 | high |
 | CB1 | BigTreeTech | sbc | bay | 55.0×40.0 | 1.6 | M2.5 | rectangular | 48.0×33.0 | 4 | medium |
 | CB2 | BigTreeTech | sbc | bay | 55.0×40.0 | 1.6 | M2.5 | rectangular | 48.0×33.0 | 4 | medium |
@@ -204,9 +205,22 @@
   - holes (x,y mm): [[9.125, 4.825], [65.875, 4.825], [9.125, 25.175], [65.875, 25.175]]
 - **Clearance:** standoff — mm, top component 29.55 mm
 - **Connectors:** Inline 1.75 mm filament path, PC4-M6 push-fit couplings top+bottom (bowden). Encoder/motion sensor, 7 mm detection length. 3.3-5V, 3-wire JST output.
-- **Notes:** Confidence high — Tier-1 (vendor CAD/drawing). Overall size, M3, 20.35 mm fixed hole spacing, 56.75 mm and 13.99 mm filament offset all from the official dimensional drawing (high). Corner coords derived. Mounting: Enclosed module 75 x 30 x 29.55 mm. 4 M3 holes at 56.75 x 20.35 mm pitch. Filament inlet/throat axis at 13.99 mm from the left mounting-hole line. Often mounted via just 2 of the 4 holes. Corner coords derived (centered). Source: https://github.com/bigtreetech/smart-filament-detection-module
+- **Notes:** Confidence high — Tier-1 (vendor CAD/drawing). Overall size, M3, 20.35 mm fixed hole spacing, 56.75 mm and 13.99 mm filament offset all from the official dimensional drawing (high). Corner coords derived. Mounting: Enclosed module 75 x 30 x 29.55 mm. 4 M3 holes at 56.75 x 20.35 mm pitch. Filament inlet/throat axis at 13.99 mm from the left mounting-hole line. Often mounted via just 2 of the 4 holes. Corner coords derived (centered). Source: https://github.com/bigtreetech/smart-filament-detection-module Interface (2026-12-20, measured from the vendor V1.0 housing STLs, V1.0/STL shell 0918 and bottom cover 0729): the four recorded holes are the bottom cover's screws, not through-holes. Each is a Ø3.0 hole with a Ø6 counterbore through the 4.55 mm cover into a blind Ø2.5 self-tapping pilot in the shell, 8.24 mm deep (ray-cast on the hole axis). threaded_case; max penetration past the cover's outer face 4.55 + 8.24 = 12.79, recorded as 12.7. The cover has two more screws on the filament-axis column (x 23.1) that the record does not list.
 - src: https://github.com/bigtreetech/smart-filament-detection-module
 - src: https://raw.githubusercontent.com/bigtreetech/smart-filament-detection-module/master/V1.0/manual/smart%20filament%20sensor%20module%20manual201125.pdf
+
+### BTT Smart Filament Sensor (SFS) V2.0  ·  `btt_sfs_v2`
+
+- **Category:** sensor · **Mounts on:** frame · **Confidence:** high · **Source file:** `bigtreetech.yaml`
+- **PCB:** 53.1 × 27.3 mm, — mm thick
+- **Mounting:** 3× M3 (Ø2.7), L-shaped, pitch 24.7×12.4 mm
+  - holes (x,y mm): [[14.13, 8.1], [38.83, 8.1], [38.83, 20.5]]
+- **Clearance:** standoff — mm, top component 30.3 mm
+- **Connectors:** Enclosed photoelectric motion and runout sensor, 1.75 mm filament, bi-directional. The filament path runs along y (the 27.3 mm side) at x 26.0. Two signal outputs.
+- **Notes:** Confidence high: Tier-1 vendor solid, measured 2026-12-20 with OCCT (cylinder axes, not face centroids) from SFS V2.0 Model.STEP, and cross-checked against the manual's "Dimensions: 53.1 x 30.3 x 27.3 mm" and "Mounting Hole Spacing: 12.4 x 24.7 mm" (both exact). Weight 36 g (manual). The mounting face is the 53.1 x 27.3 face that carries three M3 threaded inserts (modelled threads, minor Ø2.7, 5.0 mm long, flush with the face) on three corners of the 24.7 x 12.4 rectangle (the fourth corner has none). Frame: viewed from outside that face, x = 0 at the end nearest the PCB's Ø3.4 screws and the connector body (STEP X min, -75.83), y = 0 at STEP Z max (14.8): x along STEP +X and y along STEP -Z, right-handed with the face normal toward the viewer. Inserts at STEP (X, Z) = (-61.7, 6.7), (-37.0, 6.7), (-37.0, -5.7). threaded_case; max penetration 5.0 = the insert's threaded length (the housing bore past the insert is not resolved in the STEP). BTT's V2.0 Voron 2.4 bracket (V2.0/Community Mods/Voron2.4) fastens the sensor by ONE M3 through-hole into one of these inserts, with two counterbored M3 holes to the extrusion. Owner 2026-12-20: "all that it needs is a 2-point extrusion mount, with a single through-hole (m3) to screw into the M3 thread".
+- src: https://github.com/bigtreetech/smart-filament-detection-module
+- src: https://raw.githubusercontent.com/bigtreetech/smart-filament-detection-module/master/V2.0/CAD/SFS%20V2.0%20Model.STEP
+- src: https://raw.githubusercontent.com/bigtreetech/smart-filament-detection-module/master/V2.0/Manual/SFS%20V2.0%20User%20Manual_20231123.pdf
 
 ### BTT TMC5160T Plus V1.0 external high-power stepper driver  ·  `btt_tmc5160t_plus`
 
