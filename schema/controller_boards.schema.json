@@ -170,6 +170,19 @@
           null
         ]
       },
+      "mount_interface": {
+        "enum": [
+          "threaded_case",
+          "through_pcb",
+          null
+        ]
+      },
+      "mount_max_penetration_mm": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
       "stack_mounts": {
         "type": [
           "array",

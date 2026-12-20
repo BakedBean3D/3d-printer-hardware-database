@@ -2,8 +2,8 @@
 
 **Generated** from the per-manufacturer `*.yaml` in this directory — do not hand-edit; run `python controller_boards/gen.py`. The YAML files are the source of truth.
 
-- **Total boards:** 106
-- **Confidence:** 66 high · 25 medium · 15 low
+- **Total boards:** 107
+- **Confidence:** 67 high · 25 medium · 15 low
 - **Aggregate for code:** `controller_boards.json`
 - **License:** data under ODbL-1.0 (database) + DbCL-1.0 (contents), © BakedBean3D. See [`DATA_LICENSE.md`](../DATA_LICENSE.md).
 
@@ -27,6 +27,7 @@
 | BTT Relay V1.2 module | BigTreeTech | relay | bay | 80.32×36.19 | 1.6 | M3 | rectangular | 74.17×29.21 | 4 | high |
 | BTT S2DW V1.0 (LIS2DW, USB-C) | BigTreeTech | accelerometer | toolhead | 28.25×15.5 | 1.6 | M3 | 2-hole | 15.5×— | 2 | high |
 | BTT Smart Filament Sensor (SFS) V1.0 | BigTreeTech | sensor | frame | 75.0×30.0 | — | M3 | rectangular | 56.75×20.35 | 4 | high |
+| BTT Smart Filament Sensor (SFS) V2.0 | BigTreeTech | sensor | frame | 53.1×27.3 | — | M3 | L-shaped | 24.7×12.4 | 3 | high |
 | BTT TMC5160T Plus V1.0 external high-power stepper driver | BigTreeTech | driver_module | bay | 50.0×50.0 | 1.6 | M3 | rectangular | 42.0×42.0 | 4 | high |
 | CB1 | BigTreeTech | sbc | bay | 55.0×40.0 | 1.6 | M2.5 | rectangular | 48.0×33.0 | 4 | medium |
 | CB2 | BigTreeTech | sbc | bay | 55.0×40.0 | 1.6 | M2.5 | rectangular | 48.0×33.0 | 4 | medium |
@@ -64,7 +65,7 @@
 | Cheetah V2.0 | Fysetc | mainboard | bay | 101.5×72.0 | 1.6 | M3 | rectangular | — | 4 | medium |
 | Cheetah V3.0 | Fysetc | mainboard | bay | 101.4×73.41 | 1.6 | M3 | other | — | 5 | high |
 | ERB (Enraged Rabbit Burrow Board) | Fysetc | toolhead_can | frame | 91.0×35.0 | 1.6 | M3 | other | — | — | medium |
-| Mini12864 Panel (RGB) V2.1 | Fysetc | accessory | frame | 104.99×47.0 | 1.6 | M3 | rectangular | 93.0×41.0 | 4 | high |
+| Mini12864 Panel (RGB) V2.1 | Fysetc | accessory | housed | 104.99×47.0 | 1.6 | M3 | rectangular | 93.0×41.0 | 4 | high |
 | S6 V1.2 | Fysetc | mainboard | bay | 117.0×87.0 | 1.6 | M3 | rectangular | — | — | medium |
 | SB CAN Toolhead (V1.1 / V1.3) | Fysetc | toolhead_can | toolhead | — | 1.6 | M3 | rectangular | — | 2 | low |
 | Spider King V1.0 | Fysetc | mainboard | bay | 177.0×108.0 | 1.6 | M3 | rectangular | — | — | medium |
@@ -121,7 +122,7 @@
 | Raspberry Pi 5 | Raspberry Pi | sbc | bay | 85.0×56.0 | 1.6 | M2.5 | rectangular | 58.0×49.0 | 4 | high |
 | Sabrent HB-UMP3 4-port USB 3.0 hub with individual power switches | Sabrent | usb_hub | bay | 87.4×37.6 | 15.7 | — | none | — | — | medium |
 | Slice Engineering PT1000/PT100 RTD amplifier (does not exist as a PCB) | Slice Engineering | thermocouple_amp | bay | — | — | — | other | — | 0 | low |
-| ERCF EASY-BRD | Tircown | ercf | frame | 90.8×35.56 | 1.6 | M3 | L-shaped | — | 3 | high |
+| ERCF EASY-BRD | Tircown | ercf | housed | 90.8×35.56 | 1.6 | M3 | L-shaped | — | 3 | high |
 | Stealthburner Neopixel LED (Mini Button PCB) | VoronDesign | accessory | toolhead | — | 1.6 | none | none | — | 0 | low |
 | ESP32 WLED Hub | bartlammers | accessory | bay | 70.0×60.0 | 1.6 | M3 | rectangular | 60.0×50.0 | 4 | high |
 | Binky ERCF Encoder | mneuhaus | sensor | housed | 34.0×10.0 | — | M2 | other | — | 1 | high |
@@ -204,9 +205,22 @@
   - holes (x,y mm): [[9.125, 4.825], [65.875, 4.825], [9.125, 25.175], [65.875, 25.175]]
 - **Clearance:** standoff — mm, top component 29.55 mm
 - **Connectors:** Inline 1.75 mm filament path, PC4-M6 push-fit couplings top+bottom (bowden). Encoder/motion sensor, 7 mm detection length. 3.3-5V, 3-wire JST output.
-- **Notes:** Confidence high — Tier-1 (vendor CAD/drawing). Overall size, M3, 20.35 mm fixed hole spacing, 56.75 mm and 13.99 mm filament offset all from the official dimensional drawing (high). Corner coords derived. Mounting: Enclosed module 75 x 30 x 29.55 mm. 4 M3 holes at 56.75 x 20.35 mm pitch. Filament inlet/throat axis at 13.99 mm from the left mounting-hole line. Often mounted via just 2 of the 4 holes. Corner coords derived (centered). Source: https://github.com/bigtreetech/smart-filament-detection-module
+- **Notes:** Confidence high — Tier-1 (vendor CAD/drawing). Overall size, M3, 20.35 mm fixed hole spacing, 56.75 mm and 13.99 mm filament offset all from the official dimensional drawing (high). Corner coords derived. Mounting: Enclosed module 75 x 30 x 29.55 mm. 4 M3 holes at 56.75 x 20.35 mm pitch. Filament inlet/throat axis at 13.99 mm from the left mounting-hole line. Often mounted via just 2 of the 4 holes. Corner coords derived (centered). Source: https://github.com/bigtreetech/smart-filament-detection-module Interface (2026-12-20, measured from the vendor V1.0 housing STLs, V1.0/STL shell 0918 and bottom cover 0729): the four recorded holes are the bottom cover's screws, not through-holes. Each is a Ø3.0 hole with a Ø6 counterbore through the 4.55 mm cover into a blind Ø2.5 self-tapping pilot in the shell, 8.24 mm deep (ray-cast on the hole axis). threaded_case; max penetration past the cover's outer face 4.55 + 8.24 = 12.79, recorded as 12.7. The cover has two more screws on the filament-axis column (x 23.1) that the record does not list.
 - src: https://github.com/bigtreetech/smart-filament-detection-module
 - src: https://raw.githubusercontent.com/bigtreetech/smart-filament-detection-module/master/V1.0/manual/smart%20filament%20sensor%20module%20manual201125.pdf
+
+### BTT Smart Filament Sensor (SFS) V2.0  ·  `btt_sfs_v2`
+
+- **Category:** sensor · **Mounts on:** frame · **Confidence:** high · **Source file:** `bigtreetech.yaml`
+- **PCB:** 53.1 × 27.3 mm, — mm thick
+- **Mounting:** 3× M3 (Ø2.7), L-shaped, pitch 24.7×12.4 mm
+  - holes (x,y mm): [[14.13, 8.1], [38.83, 8.1], [38.83, 20.5]]
+- **Clearance:** standoff — mm, top component 30.3 mm
+- **Connectors:** Enclosed photoelectric motion and runout sensor, 1.75 mm filament, bi-directional. The filament path runs along y (the 27.3 mm side) at x 26.0. Two signal outputs.
+- **Notes:** Confidence high: Tier-1 vendor solid, measured 2026-12-20 with OCCT (cylinder axes, not face centroids) from SFS V2.0 Model.STEP, and cross-checked against the manual's "Dimensions: 53.1 x 30.3 x 27.3 mm" and "Mounting Hole Spacing: 12.4 x 24.7 mm" (both exact). Weight 36 g (manual). The mounting face is the 53.1 x 27.3 face that carries three M3 threaded inserts (modelled threads, minor Ø2.7, 5.0 mm long, flush with the face) on three corners of the 24.7 x 12.4 rectangle (the fourth corner has none). Frame: viewed from outside that face, x = 0 at the end nearest the PCB's Ø3.4 screws and the connector body (STEP X min, -75.83), y = 0 at STEP Z max (14.8): x along STEP +X and y along STEP -Z, right-handed with the face normal toward the viewer. Inserts at STEP (X, Z) = (-61.7, 6.7), (-37.0, 6.7), (-37.0, -5.7). threaded_case; max penetration 5.0 = the insert's threaded length (the housing bore past the insert is not resolved in the STEP). BTT's V2.0 Voron 2.4 bracket (V2.0/Community Mods/Voron2.4) fastens the sensor by ONE M3 through-hole into one of these inserts, with two counterbored M3 holes to the extrusion. Owner 2026-12-20: "all that it needs is a 2-point extrusion mount, with a single through-hole (m3) to screw into the M3 thread".
+- src: https://github.com/bigtreetech/smart-filament-detection-module
+- src: https://raw.githubusercontent.com/bigtreetech/smart-filament-detection-module/master/V2.0/CAD/SFS%20V2.0%20Model.STEP
+- src: https://raw.githubusercontent.com/bigtreetech/smart-filament-detection-module/master/V2.0/Manual/SFS%20V2.0%20User%20Manual_20231123.pdf
 
 ### BTT TMC5160T Plus V1.0 external high-power stepper driver  ·  `btt_tmc5160t_plus`
 
@@ -641,12 +655,12 @@ Re-verified 2026-10-12: global.bttwiki.com is network-egress-blocked this sessio
 
 ### Mini12864 Panel (RGB) V2.1  ·  `fysetc_mini12864_rgb_v2_1`
 
-- **Category:** accessory · **Mounts on:** frame · **Confidence:** high · **Source file:** `fysetc.yaml`
+- **Category:** accessory · **Mounts on:** housed · **Confidence:** high · **Source file:** `fysetc.yaml`
 - **PCB:** 104.99 × 47.0 mm, 1.6 mm thick
 - **Mounting:** 4× M3 (Ø3.2), rectangular, pitch 93.0×41.0 mm
   - holes (x,y mm): [[6.0, 3.0], [99.0, 3.0], [6.0, 44.0], [99.0, 44.0]]
 - **Connectors:** Sitronix ST7567 128x64 LCD with RGB indicator, SD card slot (side or vertical), SPI to host, 2x EXP ribbon headers. 3D-printable case/mount STLs available.
-- **Notes:** CORRECTED 2026-07-24: pitch_x/pitch_y were swapped relative to this record's own pcb_length_mm(104.99)/pcb_width_mm(47) convention -- old pitch_y=93 exceeded the 47 mm width outright (impossible). Re-read the vendor dimension drawing (12864mini(RGB)_V2.1_dwg.pdf): the panel is drawn tall/narrow, with "93" dimensioning the VERTICAL (long-axis) hole spacing and "41" the HORIZONTAL (short-axis) spacing -- i.e. pitch_x=93 (along the 104.99 mm length), pitch_y=41 (along the 47 mm width). Both headline numbers (41, 93) were already correct in the prior record; only the x/y axis assignment was backwards. holes_xy added (medium confidence, assumed symmetric centering): x margins (104.99-93)/2=5.995≈6.0 mm, y margins (47-41)/2=3.0 mm exact -> corners (6,3),(99,3),(6,44),(99,44). Confidence high on length/width/pitch magnitudes (read directly off the vendor drawing); medium on the exact holes_xy corner precision (inset symmetry assumed, not separately dimensioned on the drawing). Standard Mini12864 footprint — interchangeable with BTT/Voron Mini12864 mounts. Hole diameter (3.2) inferred, not annotated. V2.0 shares the same outline (separate dwg in repo). Source: https://raw.githubusercontent.com/FYSETC/FYSETC-Mini-12864-Panel/master/hardware/V2.1/12864mini%EF%BC%88RGB%EF%BC%89_V2.1_dwg.pdf
+- **Notes:** Location housed (owner ruling 2026-12-19): the display seats in the printer's own printed display case, so no separate mount is made for it. CORRECTED 2026-07-24: pitch_x/pitch_y were swapped relative to this record's own pcb_length_mm(104.99)/pcb_width_mm(47) convention -- old pitch_y=93 exceeded the 47 mm width outright (impossible). Re-read the vendor dimension drawing (12864mini(RGB)_V2.1_dwg.pdf): the panel is drawn tall/narrow, with "93" dimensioning the VERTICAL (long-axis) hole spacing and "41" the HORIZONTAL (short-axis) spacing -- i.e. pitch_x=93 (along the 104.99 mm length), pitch_y=41 (along the 47 mm width). Both headline numbers (41, 93) were already correct in the prior record; only the x/y axis assignment was backwards. holes_xy added (medium confidence, assumed symmetric centering): x margins (104.99-93)/2=5.995≈6.0 mm, y margins (47-41)/2=3.0 mm exact -> corners (6,3),(99,3),(6,44),(99,44). Confidence high on length/width/pitch magnitudes (read directly off the vendor drawing); medium on the exact holes_xy corner precision (inset symmetry assumed, not separately dimensioned on the drawing). Standard Mini12864 footprint — interchangeable with BTT/Voron Mini12864 mounts. Hole diameter (3.2) inferred, not annotated. V2.0 shares the same outline (separate dwg in repo). Source: https://raw.githubusercontent.com/FYSETC/FYSETC-Mini-12864-Panel/master/hardware/V2.1/12864mini%EF%BC%88RGB%EF%BC%89_V2.1_dwg.pdf
 - src: https://github.com/FYSETC/FYSETC-Mini-12864-Panel (hardware/V2.1/12864mini(RGB)_V2.1_dwg.pdf)
 - src: https://wiki.fysetc.com/Mini12864_Panel/
 
@@ -1273,12 +1287,12 @@ Re-verified 2026-10-12: global.bttwiki.com is network-egress-blocked this sessio
 
 ### ERCF EASY-BRD  ·  `ercf_easy_brd`
 
-- **Category:** ercf · **Mounts on:** frame · **Confidence:** high · **Source file:** `community.yaml`
+- **Category:** ercf · **Mounts on:** housed · **Confidence:** high · **Source file:** `community.yaml`
 - **PCB:** 90.8 × 35.56 mm, 1.6 mm thick
 - **Mounting:** 3× M3 (Ø3.2), L-shaped, pitch —×— mm
   - holes (x,y mm): [[86.995, 3.81], [49.53, 3.81], [13.335, 30.48]]
 - **Connectors:** Standalone ERCF breakout for Klipper: 2x TMC2209 stepper driver sockets, 1x servo (5V regulator), 3x endstop/sensor inputs, Seeeduino XIAO MCU socket. Outline is a rounded-corner rectangle ~90.8x35.56mm with small notch/step at corners. Three M3 holes: two along bottom edge (y~3.81), one upper-left (y~30.48) -> L/triangular pattern.
-- **Notes:** Tier-1: measured from Edge.Cuts in Kicad/ercf-easy-brd.kicad_pcb (KiCad 5.1, v20171130). X 76.835..167.64, Y 107.95..143.51. Three MountingHole_3.2mm_M3 footprints: H1(163.83,139.7), H2(90.17,113.03), H3(126.365,139.7). Origin set to physical bottom-left = (minX=76.835, maxY=143.51), KiCad Y inverted. Outline has small asymmetric corner steps (76.835 vs 78.74 / 79.375; 167.64 vs 165.735 / 165.1) so usable rect is slightly under nominal. Shares the same 'Rabbit Burrow' mount footprint as the FYSETC ERB (also ~91x35mm), corroborating the outline. Mellow resells this exact Tircown design as the EasyERCFbrd / FLY-ERCF.
+- **Notes:** Location housed (owner ruling 2026-12-19): the board seats in the ERCF's printed 'Rabbit Burrow' holder, which is designed around it, so no separate mount is made for it. Tier-1: measured from Edge.Cuts in Kicad/ercf-easy-brd.kicad_pcb (KiCad 5.1, v20171130). X 76.835..167.64, Y 107.95..143.51. Three MountingHole_3.2mm_M3 footprints: H1(163.83,139.7), H2(90.17,113.03), H3(126.365,139.7). Origin set to physical bottom-left = (minX=76.835, maxY=143.51), KiCad Y inverted. Outline has small asymmetric corner steps (76.835 vs 78.74 / 79.375; 167.64 vs 165.735 / 165.1) so usable rect is slightly under nominal. Shares the same 'Rabbit Burrow' mount footprint as the FYSETC ERB (also ~91x35mm), corroborating the outline. Mellow resells this exact Tircown design as the EasyERCFbrd / FLY-ERCF.
 - src: https://raw.githubusercontent.com/Tircown/ERCF-easy-brd/main/Kicad/ercf-easy-brd.kicad_pcb
 - src: https://github.com/Tircown/ERCF-easy-brd
 

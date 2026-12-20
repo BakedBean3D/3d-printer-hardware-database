@@ -44,7 +44,7 @@ OPTIONAL_DOCUMENTED = {
     "motors": {"datasheet_url"},
     "extruders": {"motor_id"},
     "probes": {"manufacturer"},
-    "controller_boards": {"mount_holes_xy", "stack_mounts"},
+    "controller_boards": {"mount_holes_xy", "stack_mounts", "mount_interface", "mount_max_penetration_mm"},
     "psu": {"mount_footprint_mm"},
 }
 

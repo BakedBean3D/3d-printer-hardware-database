@@ -172,7 +172,7 @@
   name: ERCF EASY-BRD
   manufacturer: Tircown
   category: ercf
-  mount_location: frame
+  mount_location: housed
   pcb_length_mm: 90.8
   pcb_width_mm: 35.56
   pcb_thickness_mm: 1.6
@@ -200,7 +200,7 @@
   - https://raw.githubusercontent.com/Tircown/ERCF-easy-brd/main/Kicad/ercf-easy-brd.kicad_pcb
   - https://github.com/Tircown/ERCF-easy-brd
   confidence: high
-  notes: 'Tier-1: measured from Edge.Cuts in Kicad/ercf-easy-brd.kicad_pcb (KiCad 5.1, v20171130). X 76.835..167.64,
+  notes: 'Location housed (owner ruling 2026-12-19): the board seats in the ERCF''s printed ''Rabbit Burrow'' holder, which is designed around it, so no separate mount is made for it. Tier-1: measured from Edge.Cuts in Kicad/ercf-easy-brd.kicad_pcb (KiCad 5.1, v20171130). X 76.835..167.64,
     Y 107.95..143.51. Three MountingHole_3.2mm_M3 footprints: H1(163.83,139.7), H2(90.17,113.03), H3(126.365,139.7).
     Origin set to physical bottom-left = (minX=76.835, maxY=143.51), KiCad Y inverted. Outline has small
     asymmetric corner steps (76.835 vs 78.74 / 79.375; 167.64 vs 165.735 / 165.1) so usable rect is slightly

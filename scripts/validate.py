@@ -233,6 +233,18 @@ PSU_MOUNT_FOOTPRINT_KEYS = ("x_min", "x_max", "y_min", "y_max")
 # Schemas (scripts/gen_schema.py) — add enums here, not as ad-hoc checks.
 BOARD_MOUNT_HOLE_FRAME_VALUES = {"pcb_corner"}
 
+# mount_interface (boards, optional; absent = null = not established): what
+# the recorded mount holes physically are. The board counterpart of the psu
+# bottom_mount_interface. A plate generator puts a standoff under every hole
+# and drives the screw down through the board into it; an enclosed module
+# whose holes are threads in its own case (a heat-set insert, a tapped or
+# self-tapping boss) needs the screw to come from the mount INTO the device,
+# so the standoff would meet a female thread with another. Never guessed.
+#   through_pcb    = clearance holes through a bare PCB.
+#   threaded_case  = threads in the device's own case; requires
+#                    mount_max_penetration_mm.
+BOARD_MOUNT_INTERFACE_VALUES = {"through_pcb", "threaded_case"}
+
 ENUM_FIELDS = {
     "motors": {},
     "hotends": {},
@@ -248,6 +260,7 @@ ENUM_FIELDS = {
         # exact board footprint (2026-10-01; the board counterpart of the psu
         # case_corner frame). Never inferred from positive coordinates.
         "mount_hole_frame": (BOARD_MOUNT_HOLE_FRAME_VALUES, True),
+        "mount_interface": (BOARD_MOUNT_INTERFACE_VALUES, True),
     },
     "psu": {
         "bottom_mount_pattern": (PSU_MOUNT_PATTERN_VALUES, True),
@@ -366,6 +379,7 @@ CONTROLLER_BOARD_FIELD_TYPES = {
     "mount_hole_count": _T_INT,
     "mount_holes_xy": _T_LIST, "sources": _T_LIST,
     "mount_hole_frame": _T_STR,
+    "mount_interface": _T_STR, "mount_max_penetration_mm": _T_NUM,
     "stack_mounts": _T_LIST,
 }
 
@@ -894,8 +908,19 @@ def check_physics(entry_id, filepath, entry, category):
         errors += _check_hole_count(entry_id, filepath, entry, "mount_")
         errors += _check_board_mount_hole_frame(entry_id, filepath, entry)
         errors += _check_stack_mounts(entry_id, filepath, entry)
+        iface = entry.get("mount_interface")
+        pen = _num(entry, "mount_max_penetration_mm")
+        if iface == "threaded_case" and pen is None:
+            print(f"  MISSING PENETRATION: {filepath}[{entry_id}].mount_interface=threaded_case "
+                  "requires mount_max_penetration_mm (thread-in safety depth)")
+            errors += 1
+        if pen is not None and iface != "threaded_case":
+            print(f"  STRAY PENETRATION: {filepath}[{entry_id}].mount_max_penetration_mm is only "
+                  "meaningful for mount_interface: threaded_case")
+            errors += 1
         for key in ("pcb_length_mm", "pcb_width_mm", "pcb_thickness_mm",
-                    "mount_hole_dia_mm", "mount_pitch_x_mm", "mount_pitch_y_mm"):
+                    "mount_hole_dia_mm", "mount_pitch_x_mm", "mount_pitch_y_mm",
+                    "mount_max_penetration_mm"):
             v = _num(entry, key)
             if v is not None and v <= 0:
                 print(f"  NON-POSITIVE DIM: {filepath}[{entry_id}].{key}={v} (use null for unknown, never 0)")

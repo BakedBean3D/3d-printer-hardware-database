@@ -1198,12 +1198,59 @@
     "standoff_height_mm": null,
     "component_height_top_mm": 29.55,
     "connector_notes": "Inline 1.75 mm filament path, PC4-M6 push-fit couplings top+bottom (bowden). Encoder/motion sensor, 7 mm detection length. 3.3-5V, 3-wire JST output.",
+    "mount_interface": "threaded_case",
+    "mount_max_penetration_mm": 12.7,
     "sources": [
       "https://github.com/bigtreetech/smart-filament-detection-module",
       "https://raw.githubusercontent.com/bigtreetech/smart-filament-detection-module/master/V1.0/manual/smart%20filament%20sensor%20module%20manual201125.pdf"
     ],
     "confidence": "high",
-    "notes": "Confidence high \u2014 Tier-1 (vendor CAD/drawing). Overall size, M3, 20.35 mm fixed hole spacing, 56.75 mm and 13.99 mm filament offset all from the official dimensional drawing (high). Corner coords derived. Mounting: Enclosed module 75 x 30 x 29.55 mm. 4 M3 holes at 56.75 x 20.35 mm pitch. Filament inlet/throat axis at 13.99 mm from the left mounting-hole line. Often mounted via just 2 of the 4 holes. Corner coords derived (centered). Source: https://github.com/bigtreetech/smart-filament-detection-module",
+    "notes": "Confidence high \u2014 Tier-1 (vendor CAD/drawing). Overall size, M3, 20.35 mm fixed hole spacing, 56.75 mm and 13.99 mm filament offset all from the official dimensional drawing (high). Corner coords derived. Mounting: Enclosed module 75 x 30 x 29.55 mm. 4 M3 holes at 56.75 x 20.35 mm pitch. Filament inlet/throat axis at 13.99 mm from the left mounting-hole line. Often mounted via just 2 of the 4 holes. Corner coords derived (centered). Source: https://github.com/bigtreetech/smart-filament-detection-module Interface (2026-12-20, measured from the vendor V1.0 housing STLs, V1.0/STL shell 0918 and bottom cover 0729): the four recorded holes are the bottom cover's screws, not through-holes. Each is a \u00d83.0 hole with a \u00d86 counterbore through the 4.55 mm cover into a blind \u00d82.5 self-tapping pilot in the shell, 8.24 mm deep (ray-cast on the hole axis). threaded_case; max penetration past the cover's outer face 4.55 + 8.24 = 12.79, recorded as 12.7. The cover has two more screws on the filament-axis column (x 23.1) that the record does not list.",
+    "_source_file": "bigtreetech.yaml"
+  },
+  {
+    "id": "btt_sfs_v2",
+    "name": "BTT Smart Filament Sensor (SFS) V2.0",
+    "manufacturer": "BigTreeTech",
+    "category": "sensor",
+    "mount_location": "frame",
+    "pcb_length_mm": 53.1,
+    "pcb_width_mm": 27.3,
+    "pcb_thickness_mm": null,
+    "mount_screw": "M3",
+    "mount_hole_dia_mm": 2.7,
+    "mount_pattern": "L-shaped",
+    "mount_pitch_x_mm": 24.7,
+    "mount_pitch_y_mm": 12.4,
+    "mount_hole_count": 3,
+    "mount_holes_xy": [
+      [
+        14.13,
+        8.1
+      ],
+      [
+        38.83,
+        8.1
+      ],
+      [
+        38.83,
+        20.5
+      ]
+    ],
+    "mount_hole_frame": "pcb_corner",
+    "mount_inset_from_edge_mm": null,
+    "standoff_height_mm": null,
+    "component_height_top_mm": 30.3,
+    "connector_notes": "Enclosed photoelectric motion and runout sensor, 1.75 mm filament, bi-directional. The filament path runs along y (the 27.3 mm side) at x 26.0. Two signal outputs.",
+    "mount_interface": "threaded_case",
+    "mount_max_penetration_mm": 5.0,
+    "sources": [
+      "https://github.com/bigtreetech/smart-filament-detection-module",
+      "https://raw.githubusercontent.com/bigtreetech/smart-filament-detection-module/master/V2.0/CAD/SFS%20V2.0%20Model.STEP",
+      "https://raw.githubusercontent.com/bigtreetech/smart-filament-detection-module/master/V2.0/Manual/SFS%20V2.0%20User%20Manual_20231123.pdf"
+    ],
+    "confidence": "high",
+    "notes": "Confidence high: Tier-1 vendor solid, measured 2026-12-20 with OCCT (cylinder axes, not face centroids) from SFS V2.0 Model.STEP, and cross-checked against the manual's \"Dimensions: 53.1 x 30.3 x 27.3 mm\" and \"Mounting Hole Spacing: 12.4 x 24.7 mm\" (both exact). Weight 36 g (manual). The mounting face is the 53.1 x 27.3 face that carries three M3 threaded inserts (modelled threads, minor \u00d82.7, 5.0 mm long, flush with the face) on three corners of the 24.7 x 12.4 rectangle (the fourth corner has none). Frame: viewed from outside that face, x = 0 at the end nearest the PCB's \u00d83.4 screws and the connector body (STEP X min, -75.83), y = 0 at STEP Z max (14.8): x along STEP +X and y along STEP -Z, right-handed with the face normal toward the viewer. Inserts at STEP (X, Z) = (-61.7, 6.7), (-37.0, 6.7), (-37.0, -5.7). threaded_case; max penetration 5.0 = the insert's threaded length (the housing bore past the insert is not resolved in the STEP). BTT's V2.0 Voron 2.4 bracket (V2.0/Community Mods/Voron2.4) fastens the sensor by ONE M3 through-hole into one of these inserts, with two counterbored M3 holes to the extrusion. Owner 2026-12-20: \"all that it needs is a 2-point extrusion mount, with a single through-hole (m3) to screw into the M3 thread\".",
     "_source_file": "bigtreetech.yaml"
   },
   {
@@ -1377,7 +1424,7 @@
     "name": "ERCF EASY-BRD",
     "manufacturer": "Tircown",
     "category": "ercf",
-    "mount_location": "frame",
+    "mount_location": "housed",
     "pcb_length_mm": 90.8,
     "pcb_width_mm": 35.56,
     "pcb_thickness_mm": 1.6,
@@ -1410,7 +1457,7 @@
       "https://github.com/Tircown/ERCF-easy-brd"
     ],
     "confidence": "high",
-    "notes": "Tier-1: measured from Edge.Cuts in Kicad/ercf-easy-brd.kicad_pcb (KiCad 5.1, v20171130). X 76.835..167.64, Y 107.95..143.51. Three MountingHole_3.2mm_M3 footprints: H1(163.83,139.7), H2(90.17,113.03), H3(126.365,139.7). Origin set to physical bottom-left = (minX=76.835, maxY=143.51), KiCad Y inverted. Outline has small asymmetric corner steps (76.835 vs 78.74 / 79.375; 167.64 vs 165.735 / 165.1) so usable rect is slightly under nominal. Shares the same 'Rabbit Burrow' mount footprint as the FYSETC ERB (also ~91x35mm), corroborating the outline. Mellow resells this exact Tircown design as the EasyERCFbrd / FLY-ERCF.",
+    "notes": "Location housed (owner ruling 2026-12-19): the board seats in the ERCF's printed 'Rabbit Burrow' holder, which is designed around it, so no separate mount is made for it. Tier-1: measured from Edge.Cuts in Kicad/ercf-easy-brd.kicad_pcb (KiCad 5.1, v20171130). X 76.835..167.64, Y 107.95..143.51. Three MountingHole_3.2mm_M3 footprints: H1(163.83,139.7), H2(90.17,113.03), H3(126.365,139.7). Origin set to physical bottom-left = (minX=76.835, maxY=143.51), KiCad Y inverted. Outline has small asymmetric corner steps (76.835 vs 78.74 / 79.375; 167.64 vs 165.735 / 165.1) so usable rect is slightly under nominal. Shares the same 'Rabbit Burrow' mount footprint as the FYSETC ERB (also ~91x35mm), corroborating the outline. Mellow resells this exact Tircown design as the EasyERCFbrd / FLY-ERCF.",
     "_source_file": "community.yaml"
   },
   {
@@ -2468,7 +2515,7 @@
     "name": "Mini12864 Panel (RGB) V2.1",
     "manufacturer": "Fysetc",
     "category": "accessory",
-    "mount_location": "frame",
+    "mount_location": "housed",
     "pcb_length_mm": 104.99,
     "pcb_width_mm": 47.0,
     "pcb_thickness_mm": 1.6,
@@ -2505,7 +2552,7 @@
       "https://wiki.fysetc.com/Mini12864_Panel/"
     ],
     "confidence": "high",
-    "notes": "CORRECTED 2026-07-24: pitch_x/pitch_y were swapped relative to this record's own pcb_length_mm(104.99)/pcb_width_mm(47) convention -- old pitch_y=93 exceeded the 47 mm width outright (impossible). Re-read the vendor dimension drawing (12864mini(RGB)_V2.1_dwg.pdf): the panel is drawn tall/narrow, with \"93\" dimensioning the VERTICAL (long-axis) hole spacing and \"41\" the HORIZONTAL (short-axis) spacing -- i.e. pitch_x=93 (along the 104.99 mm length), pitch_y=41 (along the 47 mm width). Both headline numbers (41, 93) were already correct in the prior record; only the x/y axis assignment was backwards. holes_xy added (medium confidence, assumed symmetric centering): x margins (104.99-93)/2=5.995\u22486.0 mm, y margins (47-41)/2=3.0 mm exact -> corners (6,3),(99,3),(6,44),(99,44). Confidence high on length/width/pitch magnitudes (read directly off the vendor drawing); medium on the exact holes_xy corner precision (inset symmetry assumed, not separately dimensioned on the drawing). Standard Mini12864 footprint \u2014 interchangeable with BTT/Voron Mini12864 mounts. Hole diameter (3.2) inferred, not annotated. V2.0 shares the same outline (separate dwg in repo). Source: https://raw.githubusercontent.com/FYSETC/FYSETC-Mini-12864-Panel/master/hardware/V2.1/12864mini%EF%BC%88RGB%EF%BC%89_V2.1_dwg.pdf",
+    "notes": "Location housed (owner ruling 2026-12-19): the display seats in the printer's own printed display case, so no separate mount is made for it. CORRECTED 2026-07-24: pitch_x/pitch_y were swapped relative to this record's own pcb_length_mm(104.99)/pcb_width_mm(47) convention -- old pitch_y=93 exceeded the 47 mm width outright (impossible). Re-read the vendor dimension drawing (12864mini(RGB)_V2.1_dwg.pdf): the panel is drawn tall/narrow, with \"93\" dimensioning the VERTICAL (long-axis) hole spacing and \"41\" the HORIZONTAL (short-axis) spacing -- i.e. pitch_x=93 (along the 104.99 mm length), pitch_y=41 (along the 47 mm width). Both headline numbers (41, 93) were already correct in the prior record; only the x/y axis assignment was backwards. holes_xy added (medium confidence, assumed symmetric centering): x margins (104.99-93)/2=5.995\u22486.0 mm, y margins (47-41)/2=3.0 mm exact -> corners (6,3),(99,3),(6,44),(99,44). Confidence high on length/width/pitch magnitudes (read directly off the vendor drawing); medium on the exact holes_xy corner precision (inset symmetry assumed, not separately dimensioned on the drawing). Standard Mini12864 footprint \u2014 interchangeable with BTT/Voron Mini12864 mounts. Hole diameter (3.2) inferred, not annotated. V2.0 shares the same outline (separate dwg in repo). Source: https://raw.githubusercontent.com/FYSETC/FYSETC-Mini-12864-Panel/master/hardware/V2.1/12864mini%EF%BC%88RGB%EF%BC%89_V2.1_dwg.pdf",
     "_source_file": "fysetc.yaml"
   },
   {
