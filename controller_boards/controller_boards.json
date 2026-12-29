@@ -1773,7 +1773,11 @@
       "https://docs.vorondesign.com/community/howto/drachenkatze/neopixel_guide.html"
     ],
     "confidence": "low",
-    "notes": "No KiCad in the official Voron-Stealthburner repo (only LED carrier/diffuser STLs + stealthburner_leds.cfg firmware). Mounting is the printed LED carrier, not a PCB hole pattern. Mini-button LED PCBs are commodity ~10mm round parts (FYSETC/Trianglelab); exact dims vary by vendor \u2014 left null.",
+    "reverify": {
+      "checked": "2026-12-29",
+      "outcome": "unpublished"
+    },
+    "notes": "No PCB source in VoronDesign/Voron-Stealthburner (only LED carrier/diffuser STLs + stealthburner_leds.cfg firmware) or VoronDesign/Voron-Hardware (its LED boards are the Daylight sticks). Mounting is the printed LED carrier, not a PCB hole pattern. Mini-button LED PCBs are commodity ~10mm round parts (FYSETC/Trianglelab); exact dims vary by vendor \u2014 left null.",
     "_source_file": "community.yaml"
   },
   {
@@ -2431,26 +2435,60 @@
     "manufacturer": "Fysetc",
     "category": "mainboard",
     "mount_location": "bay",
-    "pcb_length_mm": null,
-    "pcb_width_mm": null,
+    "pcb_length_mm": 133.75,
+    "pcb_width_mm": 107.23,
     "pcb_thickness_mm": 1.6,
     "mount_screw": "M3",
     "mount_hole_dia_mm": 3.2,
-    "mount_pattern": "rectangular",
+    "mount_pattern": "other",
     "mount_pitch_x_mm": null,
     "mount_pitch_y_mm": null,
-    "mount_hole_count": 4,
-    "mount_holes_xy": null,
+    "mount_hole_count": 8,
+    "mount_holes_xy": [
+      [
+        3.55,
+        24.48
+      ],
+      [
+        22.94,
+        93.48
+      ],
+      [
+        87.61,
+        24.48
+      ],
+      [
+        87.61,
+        93.48
+      ],
+      [
+        124.53,
+        24.48
+      ],
+      [
+        124.53,
+        93.48
+      ],
+      [
+        128.41,
+        47.37
+      ],
+      [
+        128.41,
+        70.07
+      ]
+    ],
     "mount_inset_from_edge_mm": null,
     "standoff_height_mm": null,
     "component_height_top_mm": null,
     "connector_notes": "CM68 (RK3568) SBC carrier + STM32 motion MCU, 4x driver, 15A bed MOS, multi-voltage fans. Mounts in Voron 0 with a printed mount/shim (community mounts exist on Printables).",
     "sources": [
-      "https://github.com/FYSETC/Catalyst_Kit_V2.0 (hardware/ STEP + PinsOut.png + PDF3D)",
+      "https://github.com/FYSETC/Catalyst_Kit_V2.0/blob/baa47bd7ca0ae7b1888b2fb1755ed60898d5e871/hardware/CATALYST%20Board%20V2.0%20STEP.rar",
+      "https://github.com/FYSETC/Catalyst_Kit_V2.0/blob/baa47bd7ca0ae7b1888b2fb1755ed60898d5e871/hardware/CATALYST%20V2.0%20PinsOut.png",
       "https://www.fysetc.com/products/fysetc-catalyst-motherboard-based-on-arm-a55-m4-support-spi-and-uart-for-tmc2209-voron-v0-high-quality-3d-printer-parts"
     ],
-    "confidence": "low",
-    "notes": "Confidence low \u2014 Tier-3 (unverified \u2014 measure before cutting). PCB length/width and hole pitch NOT found in any authoritative source \u2014 measure the board or open hardware/CATALYST Board V2.0 STEP.rar. Only confirmed: M3 4-corner holes (from PinsOut.png), Voron 0 mounting context, ~6 mm board stack + 1.6 mm PCB. DO NOT design a mount from this entry without measuring. Mounting: Voron 0 dedicated board (CM68 Cortex-A55 SBC carrier + STM32F401/F446, 4x stepstick). Designed to mount in the Voron 0 electronics location; the product page notes the V0 mount is 15 mm from plate, board adds 6 mm + 1.6 mm so a shim is used. 4 corner mounting holes visible on CATALYST V2.0 PinsOut.png. FYSETC did NOT publish PCB length/width or hole pitch anywhere found; a CAD STEP (CATALYST Board V2.0 STEP.rar) and an interactive 3D PDF exist in the repo but no dimensioned drawing. Left null rather than guessed. Source: https://github.com/FYSETC/Catalyst_Kit_V2.0 (hardware/ STEP + PinsOut.png + PDF3D)",
+    "confidence": "medium",
+    "notes": "Confidence medium: the geometry is Tier-1 vendor CAD, but no FYSETC source found says which of the 8 holes the Voron 0 mount uses; check that before cutting a mount. Measured 2026-12-29 from the bare-board solid in the vendor's STEP (OpenCascade) `CATALYST Board V2.0.step` (2023-12-08, inside hardware/CATALYST Board V2.0 STEP.rar, repo commit baa47bd): solid 133.750 x 107.229 x 1.607 mm. Old -> new: pcb_length_mm null -> 133.75, pcb_width_mm null -> 107.23, mount_pattern rectangular -> other, mount_hole_count 4 -> 8, mount_holes_xy null -> 8 holes. The earlier \"4 corner holes\" was read by eye from PinsOut.png; that picture shows the same 8 large plated rings the solid has, all full-depth dia 3.2 mm. Four of them form a 36.92 x 69.0 mm rectangle at the x = 87.61..124.53 end; the pitch fields stay null because the 8 together have no single pitch. Frame: component side up, origin at the outline's bounding-box minimum, x along the 133.75 length, y along the 107.23 width (vendor frame rotated 90 degrees, not mirrored). The outline is NOT a rectangle (chamfered corners, and a slotted strip along the y = 0 side that is shorter than the board), so these are envelope dimensions and mount_hole_frame is deliberately unset. Not mounting holes for this board as far as the sources show: four dia 3.8 at 55.8 x 35.7 mm pitch (probably the CM68 module's), two dia 3.3 at (7.95, 91.57) and (7.95, 103.0), and three 3 mm slots in the strip. The product page notes the V0 mount is 15 mm from the plate and the board adds 6 mm + 1.6 mm, so a shim is used.",
     "_source_file": "fysetc.yaml"
   },
   {
@@ -2459,26 +2497,36 @@
     "manufacturer": "Fysetc",
     "category": "toolhead_can",
     "mount_location": "toolhead",
-    "pcb_length_mm": null,
-    "pcb_width_mm": null,
+    "pcb_length_mm": 47.3,
+    "pcb_width_mm": 39.03,
     "pcb_thickness_mm": 1.6,
     "mount_screw": "M3",
     "mount_hole_dia_mm": 3.2,
-    "mount_pattern": "rectangular",
-    "mount_pitch_x_mm": null,
-    "mount_pitch_y_mm": null,
+    "mount_pattern": "2-hole",
+    "mount_pitch_x_mm": 11.98,
+    "mount_pitch_y_mm": 12.77,
     "mount_hole_count": 2,
-    "mount_holes_xy": null,
+    "mount_holes_xy": [
+      [
+        10.17,
+        14.29
+      ],
+      [
+        22.15,
+        27.06
+      ]
+    ],
     "mount_inset_from_edge_mm": null,
     "standoff_height_mm": null,
     "component_height_top_mm": null,
     "connector_notes": "STM32F072, onboard 2209, ADXL345, Micro-USB (firmware/DFU), HE0 (XH2.54 2P, 4A), CAN. Mounts behind the Stealthburner front; 2.5 m 4-core CAN cable included.",
     "sources": [
-      "https://github.com/FYSETC/FYSETC_SB_CAN_TOOLHEAD (DXF + STEP, SB CAN TollHead V1.1 Position.pdf)",
+      "https://github.com/FYSETC/FYSETC_SB_CAN_TOOLHEAD/blob/ce6529052fbbf3f2f01026bc6dcd1714508ef446/SB%20CAN%20TOOLHEAD%20V1.3.step",
+      "https://github.com/FYSETC/FYSETC_SB_CAN_TOOLHEAD/blob/ce6529052fbbf3f2f01026bc6dcd1714508ef446/SB%20CAN%20TOOLHEAD%20V1.1.step",
       "https://wiki.fysetc.com/SB%20CAN%20ToolHead/"
     ],
-    "confidence": "low",
-    "notes": "Confidence low \u2014 Tier-3 (unverified \u2014 measure before cutting). Footprint = Voron Stealthburner SB-board (2x M3 heat-set holes) per wiki install text \u2014 call out as a copied/standard Stealthburner footprint. Exact PCB size and 2-hole spacing NOT reliably extracted; pull from SB CAN TOOLHEAD V1.1.DXF / V1.3.step or measure before use. Mounting: STM32F072 Stealthburner CAN toolhead board (onboard TMC2209 + ADXL345), the FYSETC equivalent of the BTT EBB SB2209/SB2240 class. Wiki install step states \"Your Stealthburner should have two holes with heat inserts on\" \u2014 i.e. it mounts to the standard Voron Stealthburner toolhead with 2x M3 heat-set inserts (the Stealthburner SB-board footprint). FYSETC ships SB CAN TOOLHEAD V1.1.DXF and V1.1/V1.3 STEP files, but no dimensioned drawing; the DXF/STEP geometry was too noisy (cable model included) to extract a reliable PCB outline or exact 2-hole spacing here, so length/width and pitch are null. Source: https://github.com/FYSETC/FYSETC_SB_CAN_TOOLHEAD (DXF + STEP, SB CAN TollHead V1.1 Position.pdf)",
+    "confidence": "high",
+    "notes": "Confidence high: Tier-1 vendor CAD, two board versions agreeing. Measured 2026-12-29 from the bare-board solid in the vendor's STEP (OpenCascade) files `SB CAN TOOLHEAD V1.3.step` and `V1.1.step` (repo commit ce65290, 2023-12-12). V1.3: 47.296 x 39.031 mm, holes (10.17, 14.29) and (22.15, 27.06); V1.1: 47.316 x 39.031 mm, holes (10.19, 14.29) and (22.17, 27.06). Values here are V1.3. Old -> new: pcb_length_mm null -> 47.3, pcb_width_mm null -> 39.03, mount_pattern rectangular -> 2-hole, mount_pitch_x_mm null -> 11.98, mount_pitch_y_mm null -> 12.77, mount_holes_xy null -> the two dia 3.2 mm through-holes, a diagonal pair. The pair matches `hartk_stealthburner_toolhead_pcb` (11.98 x 12.77) within 0.2 mm, as the wiki's install step (\"two holes with heat inserts\") implies. V1.1 also has a dia 3.05 mm hole at (42.58, 15.12) that V1.3 drops; not a mounting hole. Frame: component side up, origin at the outline's bounding-box minimum, x along the length. The outline is NOT a rectangle (stepped), so these are envelope dimensions and mount_hole_frame is deliberately unset. Thickness UNCONFIRMED: the solids are 1.80 mm (V1.1) and 2.02 mm (V1.3) thick, and no source states the 1.6 mm kept here; measure it if it matters. Mounting: STM32F072 Stealthburner CAN toolhead board (onboard TMC2209 + ADXL345), 2x M3 into the Stealthburner's heat-set inserts.",
     "_source_file": "fysetc.yaml"
   },
   {
@@ -2487,27 +2535,46 @@
     "manufacturer": "Fysetc",
     "category": "usb_can_bridge",
     "mount_location": "bay",
-    "pcb_length_mm": null,
-    "pcb_width_mm": null,
+    "pcb_length_mm": 55.0,
+    "pcb_width_mm": 15.93,
     "pcb_thickness_mm": 1.6,
-    "mount_screw": null,
-    "mount_hole_dia_mm": null,
-    "mount_pattern": "other",
-    "mount_pitch_x_mm": null,
-    "mount_pitch_y_mm": null,
-    "mount_hole_count": 0,
-    "mount_holes_xy": null,
+    "mount_screw": "M3",
+    "mount_hole_dia_mm": 3.2,
+    "mount_pattern": "rectangular",
+    "mount_pitch_x_mm": 30.56,
+    "mount_pitch_y_mm": 12.88,
+    "mount_hole_count": 4,
+    "mount_holes_xy": [
+      [
+        10.46,
+        1.52
+      ],
+      [
+        41.02,
+        1.52
+      ],
+      [
+        41.02,
+        14.4
+      ],
+      [
+        10.46,
+        14.4
+      ]
+    ],
+    "mount_hole_frame": "pcb_corner",
     "mount_inset_from_edge_mm": null,
     "standoff_height_mm": null,
     "component_height_top_mm": null,
-    "connector_notes": "USB-C (PA11/PA12) one end, CAN (PA8/PA9) the other, status LEDs. No mounting hardware.",
+    "connector_notes": "USB-C (PA11/PA12) one end, CAN (PA8/PA9) the other, status LEDs. The 4 mounting points are U-slots open to the long edges, not closed holes.",
     "sources": [
+      "https://github.com/FYSETC/UCAN/blob/976d3b196e5b96456c2ee270550189d7f4142aa3/CAD/UCAN_%20V1.0.step",
+      "https://github.com/FYSETC/UCAN/blob/976d3b196e5b96456c2ee270550189d7f4142aa3/assets/UCAN-TOP.png",
       "https://wiki.fysetc.com/UCAN/",
-      "https://github.com/FYSETC/UCAN (CAD/UCAN_ V1.0.step, Hardware/UCAN V1.0 Component Position.pdf)",
       "https://www.fysetc.com/products/fysetc-ucan-board"
     ],
-    "confidence": "low",
-    "notes": "Confidence low \u2014 Tier-3 (unverified \u2014 measure before cutting). No mounting pattern (dongle) \u2014 high-confidence there are no screw holes per the position drawing. PCB length/width NOT published; open CAD/UCAN_ V1.0.step or measure. Typical units of this class are roughly 36 x 12 mm but THIS IS NOT VENDOR-CONFIRMED \u2014 left null. Mounting: Small open-source USB-C-to-CAN bridge dongle (STM32F072CBT6, candleLight firmware). It is a long, thin USB-stick-form board with USB-C on one end and a CAN connector/JST on the other. The Component Position drawing shows NO dedicated screw mounting holes (the large circles on the silk are corner copper/keepout zones, not mounting holes) \u2014 this is a free-floating dongle, not a panel-mount board. PCB outline dimensions are not published in any spec line; a UCAN_ V1.0.step CAD file exists in the repo but raw extraction was unreliable. Source: https://wiki.fysetc.com/UCAN/",
+    "confidence": "high",
+    "notes": "Confidence high: Tier-1 vendor CAD, matching the vendor's render. Measured 2026-12-29 from the bare-board solid in the vendor's STEP (OpenCascade) `UCAN_ V1.0.step` (repo commit 976d3b1): 54.998 x 15.926 x 1.590 mm. CORRECTS the earlier \"no screw holes\": the board has 4 U-shaped slots, 3.2 mm wide, open to the long edges and ringed with plated copper (UCAN-TOP.png shows them). In the solid each is a 180 degree arc of radius 1.6 mm, full board depth. Old -> new: pcb_length_mm null -> 55.0, pcb_width_mm null -> 15.93, mount_screw null -> M3 (inferred from the 3.2 mm width; no source names a screw), mount_hole_dia_mm null -> 3.2 (slot width), mount_pattern other -> rectangular, mount_pitch null -> 30.56 x 12.88, mount_hole_count 0 -> 4, mount_holes_xy null -> the 4 arc centres. The centres are 1.52 mm in from the long edges, so the slots break the edge: use screws on both long edges, because one side alone lets the board slide out. Frame: component side up, origin at the PCB corner by the USB-C end, x along the length.",
     "_source_file": "fysetc.yaml"
   },
   {
@@ -2667,27 +2734,36 @@
     "manufacturer": "LDO Motors",
     "category": "toolhead_can",
     "mount_location": "toolhead",
-    "pcb_length_mm": null,
-    "pcb_width_mm": null,
+    "pcb_length_mm": 47.5,
+    "pcb_width_mm": 39.62,
     "pcb_thickness_mm": 1.6,
     "mount_screw": "M3",
     "mount_hole_dia_mm": 3.2,
-    "mount_pattern": "other",
-    "mount_pitch_x_mm": null,
-    "mount_pitch_y_mm": null,
-    "mount_hole_count": null,
-    "mount_holes_xy": null,
+    "mount_pattern": "2-hole",
+    "mount_pitch_x_mm": 12.1,
+    "mount_pitch_y_mm": 12.69,
+    "mount_hole_count": 2,
+    "mount_holes_xy": [
+      [
+        10.29,
+        14.22
+      ],
+      [
+        22.39,
+        26.92
+      ]
+    ],
     "mount_inset_from_edge_mm": null,
     "standoff_height_mm": 5,
     "component_height_top_mm": null,
     "connector_notes": "Mounts behind the Stealthburner front; USB adapter is a separate PCB.",
     "sources": [
-      "https://github.com/MotorDynamicsLab/Nitehawk-SB",
-      "https://github.com/MotorDynamicsLab/Nitehawk-SB/blob/master/Hardware/Nitehawk-SB_V1.5_3D%20Layout.pdf",
+      "https://github.com/MotorDynamicsLab/Nitehawk-SB/blob/f2328c41e4368ad63b6b657898aafe73b045a38d/Hardware/Nitehawk-SB_V1.5_3D%20Model.step",
+      "https://github.com/MotorDynamicsLab/Nitehawk-SB/blob/f2328c41e4368ad63b6b657898aafe73b045a38d/CAD/Nitehawk-SB_V1.4_PCB.step",
       "https://docs.ldomotors.com/en/Toolboard/nitehawk-sb"
     ],
-    "confidence": "low",
-    "notes": "Confidence low \u2014 Tier-3 (unverified \u2014 measure before cutting). Mounting is via the Stealthburner body, not a board-edge hole pattern. PCB outline + exact hole XY UNVERIFIED -- extract from the repo STEP / dimensioned Layout.pdf in CAD, or use the HartK Stealthburner_Toolhead_PCB reference footprint. Thickness 1.6 mm is firm. Mounting: Stealthburner toolhead board; form factor \"based on HartK's two-piece Stealthburner toolhead PCB\" (the de-facto Voron SB toolhead PCB standard). It clips/screws into the Stealthburner printed body (M3 into the SB fan housing), NOT a stepper bolt circle or a simple rectangular pattern. PCB is 1.6 mm thick (confirmed from STEP z-layer). No KiCad source published; the shipped STEP is a full toolhead assembly, so clean outline/hole XY could not be machine-extracted. Source: https://github.com/MotorDynamicsLab/Nitehawk-SB",
+    "confidence": "high",
+    "notes": "Confidence high: Tier-1 vendor CAD, two board versions agreeing. Measured 2026-12-29 from the bare-board solid in the vendor's STEP (OpenCascade) files `Nitehawk-SB_V1.5_3D Model.step` and `Nitehawk-SB_V1.4_PCB.step` (repo commit f2328c4), which give identical results: 47.498 x 39.624 x 1.600 mm and two dia 3.2 mm through-holes. Old -> new: pcb_length_mm null -> 47.5, pcb_width_mm null -> 39.62, mount_pattern other -> 2-hole, mount_pitch_x_mm null -> 12.1, mount_pitch_y_mm null -> 12.69, mount_hole_count null -> 2, mount_holes_xy null -> (10.29, 14.22), (22.39, 26.92). A 45.24 mm length also appears in the V1.5 file, but on a separate zero-thickness outline body that starts 2.26 mm in; it is not the board. Same diagonal pair as `hartk_stealthburner_toolhead_pcb` (11.98 x 12.77) within 0.2 mm; the vendor calls the form factor \"based on HartK's two-piece Stealthburner toolhead PCB\". Frame: component side up, origin at the outline's bounding-box minimum, x along the length. The outline is NOT a rectangle (stepped, chamfered), so these are envelope dimensions and mount_hole_frame is deliberately unset. standoff_height_mm 5 was not re-verified in this pass. Mounting: 2x M3 into the Stealthburner printed body.",
     "_source_file": "ldo.yaml"
   },
   {
